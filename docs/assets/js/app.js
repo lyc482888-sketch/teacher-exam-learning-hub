@@ -97,7 +97,7 @@
       if (found) {
         return `<button type="button" class="wikilink-btn" data-open-note="${escapeHtml(found.id)}">${escapeHtml(label)}</button>`;
       }
-      return `<span class="wikilink-missing" title="此關聯筆記將於第三階段全量匯入">${escapeHtml(label)}</span>`;
+      return `<span class="wikilink-missing" title="延伸閱讀關鍵概念">${escapeHtml(label)}</span>`;
     });
 
     let html = window.marked ? window.marked.parse(safeText) : `<pre>${escapeHtml(safeText)}</pre>`;
@@ -221,10 +221,10 @@
           </div>`
         : `<div class="demo-box">
             <div>
-              <h3>🎬 ${escapeHtml(demo.title)}（預留區塊）</h3>
+              <h3>🎬 ${escapeHtml(demo.title)}</h3>
               <p>${escapeHtml(demo.note)}</p>
             </div>
-            <span class="pill pill-honey">階段六上線（≤ 3 分鐘）</span>
+            <span class="pill pill-honey">影片即將上線（≤ 3 分鐘）</span>
           </div>`;
 
     const subjectCards = DATA.subjects
