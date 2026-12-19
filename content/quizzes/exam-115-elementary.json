@@ -1,0 +1,362 @@
+[
+  {
+    "id": "exam-115-psych-01",
+    "subject": "edu-psych",
+    "noteId": "edu-psych/piaget-cognitive-development",
+    "topicId": "topic-piaget-vygotsky",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜學習者發展與適性輔導 第 1 題",
+    "question": "黃老師在教五年級分數四則計算時，發現學生無法理解 1/3 和 4/12 為等值分數。依據皮亞傑（J. Piaget）的認知發展理論，下列何種教學策略較合適？",
+    "options": [
+      "提供數棒條或圓形切片，讓學生實際操作並比較整體大小",
+      "直接示範約分或擴分的規則，並要求學生反覆的練習計算",
+      "先測驗學生等值分數公式的知識，再依結果進行補救教學",
+      "講解等值分數的計算步驟，讓學生模仿解題再練習應用題"
+    ],
+    "answer": 0,
+    "explanation": "【官方標準答案：(A)】國小五年級學生多處於皮亞傑的「具體運思期」，需要透過具體實物（數棒條、圓形切片）的實際操作來建構等值分數的保留與比例概念，而非僅靠抽象公式背誦。（解析由 AI 依理論輔助撰寫，答案依官方公布標準答案。）",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-psych-02",
+    "subject": "edu-psych",
+    "noteId": "edu-psych/vygotsky-zpd",
+    "topicId": "topic-piaget-vygotsky",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜學習者發展與適性輔導 第 6 題",
+    "question": "小華在解數學題時總是會喃喃自語，讓鄰座同學感到困擾。根據維高斯基（L. Vygotsky）的理論，下列敘述何者正確？",
+    "options": [
+      "小華的自我中心讓他會自言自語",
+      "小華是為了引起注意而故意發出聲音",
+      "小華是在使用語言進行認知自我調整",
+      "小華欠缺自我控制不發出聲音的能力"
+    ],
+    "answer": 2,
+    "explanation": "【官方標準答案：(C)】維高斯基認為兒童的私我語言（private speech）並非皮亞傑所稱不成熟的自我中心，而是協助個體引導思考、監控與進行認知自我調整的重要工具，之後會逐步內化為內在語言。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-psych-03",
+    "subject": "edu-psych",
+    "noteId": "edu-psych/observational-learning",
+    "topicId": "topic-social-learning-efficacy",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜學習者發展與適性輔導 第 22 題（附官方試題疑義釋復）",
+    "question": "下列哪一個例子最能完整反映班度拉（A. Bandura）的三元交互因果關係？",
+    "options": [
+      "小安的數學老師很鼓勵她多做數學題，並且適時給予獎勵和輔導，這讓小安的數學能力越來越好",
+      "父母經常讚美小辰在學習上的努力，不但讓小辰對學習更有信心，也讓她調整了自己的學習目標",
+      "小惠具備高學業自我效能，因而努力學習，使得成績優異，獲得老師的讚美後他更認真學習，對學業也更有信心",
+      "小佑對下週段考的成績表現有高度期望，因此努力準備考試，他的努力不但得到老師的高度讚美，也讓父母讚不絕口"
+    ],
+    "answer": 2,
+    "explanation": "【官方試題疑義釋復摘要｜維持原答案 (C)】班度拉三元交互因果關係（triadic reciprocal causality）強調個人、環境與行為彼此「持續互動影響」。選項 (C) 呈現個人信念（高自我效能）→ 行為（努力學習）→ 環境（獲得老師讚美）→ 再回頭影響行為與個人（更認真、更有信心）的完整交互循環；選項 (B) 雖出現三元因素，但僅為「環境 → 個人 → 行為」的單向影響，未呈現交互回饋。",
+    "source": "115 年度國民小學教師資格考（含官方試題疑義釋復表）"
+  },
+  {
+    "id": "exam-115-phil-01",
+    "subject": "philosophy",
+    "noteId": "philosophy/孔孟荀墨",
+    "topicId": "topic-chinese-western-scholars",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 3 題",
+    "question": "在班級討論中，小明因一時緊張而表達不佳，顯得有些手足無措，但同組同學卻冷眼旁觀。教師想藉此機會，教育學生設身處地為他人著想，進而給予關懷與幫助。該教師的引導重點契合孟子四端之說中的何者？",
+    "options": [
+      "惻隱之心",
+      "羞惡之心",
+      "辭讓之心",
+      "是非之心"
+    ],
+    "answer": 0,
+    "explanation": "【官方標準答案：(A)】孟子主張性善四端：惻隱之心（仁之端，不忍人之心、同理關懷）、羞惡之心（義之端）、辭讓之心（禮之端）、是非之心（智之端）。題幹強調設身處地關懷幫助他人，最契合「惻隱之心」。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-phil-02",
+    "subject": "philosophy",
+    "noteId": "philosophy/福祿貝爾",
+    "topicId": "topic-chinese-western-scholars",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 4 題",
+    "question": "由於班上學生的學習速度與興趣差異明顯，劉老師想依據福祿貝爾（F. Froebel）「教師即園丁」的教育理念進行教學。下列何者是劉老師較可能採取的做法？",
+    "options": [
+      "如控制花草開花時間般，嚴格要求學生學習進度一致",
+      "如按花草特性栽種般，依學生特質調整教學輔導方式",
+      "如遵循管理手冊標準流程照料花草般，規訓教導學生",
+      "如修剪花草整理花園般，領導學生朝向既定目標成長"
+    ],
+    "answer": 1,
+    "explanation": "【官方標準答案：(B)】福祿貝爾（幼稚教育之父）提出「開展說／園丁論」，認為兒童如同花園中的幼苗，具有內在自然開展的潛能，教師如園丁應尊重個別差異、依學生特質順性引導，而非強制修剪或統一進度。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-phil-03",
+    "subject": "philosophy",
+    "noteId": "philosophy/西洋教育哲學核心流派",
+    "topicId": "topic-chinese-western-scholars",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 7 題（附官方試題疑義釋復）",
+    "question": "相傳古希臘學者阿基米德（Archimedes）在解決國王交付的王冠純度難題時，長期苦思未果。直到某日進入澡盆沐浴，見到水溢出時突然領悟浮力原理，不禁驚呼「Eureka（我找到了）！」這種在當下瞬間產生的頓悟，主要屬於下列何種知識來源的哲學觀？",
+    "options": [
+      "直觀（intuition）",
+      "權威（authority）",
+      "天啟（revelation）",
+      "感官（the senses）"
+    ],
+    "answer": 0,
+    "explanation": "【官方試題疑義釋復摘要｜維持原答案 (A)】「直觀（intuition）」是指對知識的直接領悟力，表現為致力尋求解答後的「茅塞頓開」或「靈光一閃」。本題提問核心為「當下瞬間產生的頓悟」，見到水溢出僅是觸發思考的背景條件，而非僅靠感官即可直接獲得浮力原理，故正解為 (A) 直觀。",
+    "source": "115 年度國民小學教師資格考（含官方試題疑義釋復表）"
+  },
+  {
+    "id": "exam-115-soc-01",
+    "subject": "sociology",
+    "noteId": "sociology/符號互動論",
+    "topicId": "topic-sociology-paradigms",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 11 題",
+    "question": "下課時教師在辦公室跟同事輕鬆互動與談笑風生，上課後到教室隨即展現出嚴肅專業的形象。教師這種轉變較符合高夫曼（E. Goffman）戲劇理論的何種概念？",
+    "options": [
+      "神秘化（mystification）",
+      "角色距離（role distance）",
+      "框架分析（frame analysis）",
+      "印象管理（impression management）"
+    ],
+    "answer": 3,
+    "explanation": "【官方標準答案：(D)】高夫曼（E. Goffman）戲劇論區分「前台（教室上課）」與「後台（辦公室休息）」，個體會依不同場合調整儀態與表現，以在他人心中形塑特定專業形象，此即「印象管理（impression management）」。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-soc-02",
+    "subject": "sociology",
+    "noteId": "sociology/結構功能論",
+    "topicId": "topic-sociology-paradigms",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 12 題",
+    "question": "校長邀請教師同仁擔任行政職時，傾向找勇於承擔任務且個性圓融的教師來穩定團隊運作。從結構功能論的觀點，具備這種特質的教師主要能發揮何種功能？",
+    "options": [
+      "建構符號與意義",
+      "揭露衝突與壓迫",
+      "維持整合與延續",
+      "追求利益極大化"
+    ],
+    "answer": 2,
+    "explanation": "【官方標準答案：(C)】結構功能論（和諧理論）視社會與組織為相互依存的有機體，重視系統的「穩定、和諧、共識、整合與延續」。(A) 偏向符號互動論，(B) 偏向衝突理論。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-soc-03",
+    "subject": "sociology",
+    "noteId": "sociology/衝突理論",
+    "topicId": "topic-sociology-paradigms",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 17 題",
+    "question": "張老師認為學校測驗傾向採用特定語言形式與文化經驗，導致不同群體學生的表現呈現系統性差距，因而批評學校測驗看似公平，其實不利於某些學生。張老師的看法較符合下列何種論點？",
+    "options": [
+      "教育制度具有篩選與社會化的功能",
+      "教育制度隱含權力關係及階層結構",
+      "教育評量反映個人努力與能力差異",
+      "教育互動形塑學生自我概念與期待"
+    ],
+    "answer": 1,
+    "explanation": "【官方標準答案：(B)】批判測驗以優勢階級的語言符碼（如伯恩斯坦）與文化資本（如布迪爾）為標準，掩蓋背後的不平等再製，屬於衝突論「教育制度隱含權力關係及階層結構」的核心觀點。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-coun-01",
+    "subject": "counseling",
+    "noteId": "counseling/後現代諮商與焦點解決治療",
+    "topicId": "topic-counseling-schools",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜學習者發展與適性輔導 第 18 題",
+    "question": "小茶常因焦慮導致考試失利。老師詢問小茶：「焦慮什麼時候找上你？」此問話屬於以下哪一項技術？",
+    "options": [
+      "認知重建",
+      "問題外化",
+      "行為塑造",
+      "情緒標籤"
+    ],
+    "answer": 1,
+    "explanation": "【官方標準答案：(B)】敘事治療（White & Epston）強調「人不是問題，問題才是問題」，透過將「焦慮」擬人化並與當事人分離（「焦慮什麼時候找上你？」），即為經典的「問題外化（externalizing the problem）」技術。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-coun-02",
+    "subject": "counseling",
+    "noteId": "counseling/四大經典諮商學派理論精萃",
+    "topicId": "topic-counseling-schools",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜學習者發展與適性輔導 第 19 題",
+    "question": "學生提到對媽媽的偏心感到憤怒，卻沒有機會說出口。老師請學生想像媽媽就在眼前，鼓勵學生直接說出自己未曾表達的感受。老師運用下列何種技巧？",
+    "options": [
+      "完形治療學派的空椅技巧",
+      "心理動力學派的冥想幻遊",
+      "人本治療學派的換位思考",
+      "認知治療學派的面質技巧"
+    ],
+    "answer": 0,
+    "explanation": "【官方標準答案：(A)】完形治療（F. Perls）處理「未竟事物（unfinished business）」最具代表性的技術即為「空椅法（empty-chair technique）」，讓當事人對想像中的對象直接表達壓抑的感受。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-coun-03",
+    "subject": "counseling",
+    "noteId": "counseling/四大經典諮商學派理論精萃",
+    "topicId": "topic-counseling-schools",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜學習者發展與適性輔導 第 23 題（附官方試題疑義釋復）",
+    "question": "老師問：「我發現你上臺報告時會握緊拳頭，當握拳時，你當下有什麼樣的感覺？」上述老師的問句較符合下列哪一種心理諮商學派的做法？",
+    "options": [
+      "認知行為",
+      "精神分析",
+      "現實治療",
+      "完形治療"
+    ],
+    "answer": 3,
+    "explanation": "【官方試題疑義釋復摘要｜維持原答案 (D)】完形治療重視當事人「此時此刻（here and now）」的覺察，引導其連結生理反應（握拳）與當下情緒感受。選項 (C) 現實治療的自我評估（E）核心在於請當事人評估「行為是否有助於達成目標」（如：你現在做的對你有幫助嗎？），與本題聚焦當下感受不同。",
+    "source": "115 年度國民小學教師資格考（含官方試題疑義釋復表）"
+  },
+  {
+    "id": "exam-115-adm-01",
+    "subject": "administration",
+    "noteId": "administration/教育領導理論演進與新型領導",
+    "topicId": "topic-admin-leadership",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 22 題",
+    "question": "許老師擔任教師專業學習社群召集人，他鼓勵不同年資與專長教師共同參與決策與分工協作，每一位教師皆可扮演領導者的角色，而非由行政主管單方面主導。上述做法較符合下列何種領導模式？",
+    "options": [
+      "僕人領導（servant leadership）",
+      "精神領導（spiritual leadership）",
+      "分布領導（distributed leadership）",
+      "權變領導（contingency leadership）"
+    ],
+    "answer": 2,
+    "explanation": "【官方標準答案：(C)】分布領導（或分散式領導，distributed leadership）打破單一英雄式領導，主張領導權與責任分布於組織各成員與專業互動中，每位教師依專長皆可發揮領導影響力。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-adm-02",
+    "subject": "administration",
+    "noteId": "administration/學校組織理論與型態分類",
+    "topicId": "topic-admin-leadership",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 23 題",
+    "question": "某校特別重視校園空間規劃，爭取經費設置教育家畫像、涼亭、步道等，這屬於謝恩（E. Schein）所提出的何種組織文化層面？",
+    "options": [
+      "價值觀（values）",
+      "基本假設（basic assumptions）",
+      "行為規範（behavioral norms）",
+      "文物及創制（artifacts and creations）"
+    ],
+    "answer": 3,
+    "explanation": "【官方標準答案：(D)】謝恩（E. Schein）將組織文化分為由表及裡三層次：最表層可見的空間、建築、標誌與畫像屬於「文物及創制（人造物，artifacts）」；中層為「倡導價值觀」；最深層為潛意識的「基本假定」。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-adm-03",
+    "subject": "administration",
+    "noteId": "administration/工作激勵理論與組織行為",
+    "topicId": "topic-motivation-organization",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜教育理念與實務 第 24 題",
+    "question": "高老師在班級中推動班級幹部與任務分工制度，在分配工作與給予肯定時，考量每位學生在班級事務中的投入程度與其所獲得成果之比例關係，避免學生因感覺付出與回報不對等而產生不滿。高老師的理念較符合下列何種激勵理論？",
+    "options": [
+      "公道理論（equity theory）",
+      "期望理論（expectancy theory）",
+      "目標設定理論（goal-setting theory）",
+      "需求層次理論（need hierarchy model）"
+    ],
+    "answer": 0,
+    "explanation": "【官方標準答案：(A)】亞當斯（J. S. Adams）的公平／公道理論（equity theory）主張個體會比較自己的「投入（Input）／結果（Output）」比例與他人是否相當，若覺得不公將降低工作或參與動機。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-meas-01",
+    "subject": "measurement",
+    "noteId": "measurement/常模參照vs標準參照大對照",
+    "topicId": "topic-measurement-core",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜課程教學與評量 第 4 題",
+    "question": "方老師在課程結束後，依據事先訂定的學習目標與表現標準，檢視學生是否已習得特定知識與技能，而非進行學生間的比較。方老師的評量方式屬於下列何者？",
+    "options": [
+      "安置性評量",
+      "形成性評量",
+      "常模參照評量",
+      "標準參照評量"
+    ],
+    "answer": 3,
+    "explanation": "【官方標準答案：(D)】標準參照評量（Criterion-Referenced Test, CRT）以事先訂定的教學目標與精熟標準為依據，檢視個別學生是否學會，不強調與同儕排名比較（相對地，常模參照評量 NRT 則重視個體在團體中的相對地位）。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-meas-02",
+    "subject": "measurement",
+    "noteId": "measurement/紙筆測驗命題原則與試題分析",
+    "topicId": "topic-measurement-core",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜課程教學與評量 第 18 題",
+    "question": "針對測驗的試題分析，從鑑別度的觀點，下列何者較適切？",
+    "options": [
+      "幾乎所有學生都答錯的題目，通常具有較高鑑別度",
+      "幾乎所有學生都答對的題目，通常具有較高鑑別度",
+      "多數教師和學生都覺得難度適中的題目，通常具有較高鑑別度",
+      "高分組學生答對率遠高於低分組的題目，通常具有較高鑑別度"
+    ],
+    "answer": 3,
+    "explanation": "【官方標準答案：(D)】試題鑑別度公式為 $D = P_H - P_L$（高分組答對率減去低分組答對率）。若所有人全對（$P_H=P_L=1$）或全錯（$P_H=P_L=0$），則 $D=0$ 毫無鑑別力；唯有高分組答對率遠高於低分組時，鑑別度 $D$ 才會高。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  },
+  {
+    "id": "exam-115-meas-03",
+    "subject": "measurement",
+    "noteId": "measurement/測驗效度理論與內外在效度",
+    "topicId": "topic-measurement-core",
+    "sourceType": "official-exam",
+    "examGroup": "115-elementary",
+    "examLabel": "115 國小教檢",
+    "examMeta": "115 年度國民小學教師資格考｜課程教學與評量 第 25 題",
+    "question": "「分數加減」單元的教學目標包括 (1) 能進行同分母分數加減，(2) 能進行異分母分數加減，以及 (3) 能將分數加減應用於生活情境問題。郭老師針對此單元設計的總結性測驗包含 60% 的「同分母分數加減」及 40% 的「異分母分數加減」。從內容效度的觀點來看，下列敘述何者較正確？",
+    "options": [
+      "內容效度良好，因為題目多集中於基礎計算題，較能提高學生作答表現",
+      "內容效度不足，因為試題未能充分涵蓋原定教學目標的主要內容及範圍",
+      "內容效度良好，因為只要題目數量夠就能反映學生在此單元的學習成果",
+      "內容效度不足，因為學生之間的學習能力不同，作答的成績可能不一致"
+    ],
+    "answer": 1,
+    "explanation": "【官方標準答案：(B)】內容效度檢視測驗試題是否具代表性地涵蓋「雙向細目表」中的所有教學目標與內容。該總結性測驗完全遺漏了目標 (3)「生活情境應用題」，因此內容效度不足。",
+    "source": "115 年度國民小學教師資格考（官方公告試題）"
+  }
+]

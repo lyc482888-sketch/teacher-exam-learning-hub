@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>004｜常模參照評量 vs. 標準參照評量 — 單張教學圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-desk: #ede9e0; --bg-paper: #fdfbf7; --bg-card: #ffffff;
+      --border-soft: #e4ddd0; --border-subtle: #efeae0;
+      --ink-primary: #2a312d; --ink-secondary: #58635c; --ink-muted: #7f8a83;
+      --sage-deep: #366252; --sage-mid: #4e806e; --sage-tint: #eef5f1; --sage-badge: #dfede6; --sage-border: #bdd6c9;
+      --warm-deep: #bc5a2c; --warm-mid: #d67647; --warm-tint: #fdf2ec; --warm-badge: #fae3d5; --warm-border: #efc4ac;
+      --honey-deep: #785517; --honey-accent: #d4a03e; --honey-tint: #faf3e1; --honey-border: #e9d6a9;
+      --radius-lg: 12px; --radius-md: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg-desk); color: var(--ink-primary); line-height: 1.55; padding: 20px 16px 56px; -webkit-font-smoothing: antialiased; }
+    .toolbar { width: 210mm; max-width: 100%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--ink-secondary); }
+    .toolbar-meta { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .toolbar-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--sage-mid), var(--warm-mid)); display: inline-block; }
+    .toolbar-actions { display: flex; gap: 6px; }
+    .btn { font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-paper); color: var(--ink-primary); cursor: pointer; }
+    .btn:hover { border-color: var(--sage-mid); color: var(--sage-deep); background: var(--sage-tint); }
+    .btn-primary { background: var(--sage-deep); border-color: var(--sage-deep); color: #ffffff; }
+    .a4-sheet { width: 210mm; min-height: 297mm; max-width: 100%; margin: 0 auto; background: var(--bg-paper); border-radius: 10px; border: 1px solid #e6dfd3; box-shadow: 0 12px 32px rgba(42, 49, 45, 0.09); padding: 11mm 12.5mm 9.5mm; display: flex; flex-direction: column; gap: 11px; position: relative; overflow: hidden; }
+    .a4-sheet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--sage-deep) 0 50%, var(--warm-deep) 50% 100%); }
+    .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .cat-pill { font-size: 11px; font-weight: 700; color: var(--sage-deep); background: var(--sage-badge); padding: 2px 10px; border-radius: 999px; }
+    .card-id { font-size: 11px; font-weight: 700; color: var(--ink-muted); background: #f2ede3; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.06em; }
+    .title-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    h1 { font-family: "Noto Serif TC", serif; font-size: 25px; font-weight: 900; line-height: 1.2; }
+    .c-sage { color: var(--sage-deep); } .c-warm { color: var(--warm-deep); }
+    .c-vs { font-family: "Noto Sans TC", sans-serif; font-size: 15px; font-weight: 700; color: var(--ink-muted); margin: 0 4px; }
+    .subtitle { font-size: 12px; color: var(--ink-secondary); font-weight: 500; }
+    .tldr { background: var(--honey-tint); border: 1px solid var(--honey-border); border-left: 4px solid var(--honey-accent); border-radius: var(--radius-md); padding: 7px 11px; font-size: 12.4px; }
+    .tldr-badge { font-size: 10.5px; font-weight: 800; color: var(--honey-deep); background: #f2e2bb; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+    .sec-head { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+    .sec-num { width: 19px; height: 19px; border-radius: 5px; background: var(--ink-primary); color: var(--bg-paper); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sec-head h2 { font-size: 14px; font-weight: 800; }
+    .sec-note { margin-left: auto; font-size: 10.8px; color: var(--ink-muted); font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .theory-box { background: var(--bg-card); border-radius: var(--radius-lg); padding: 10px 11px; border: 1.5px solid var(--border-soft); display: flex; flex-direction: column; gap: 6px; }
+    .theory-box.sage { border-color: var(--sage-border); background: linear-gradient(180deg, var(--sage-tint) 0%, #ffffff 28%); }
+    .theory-box.warm { border-color: var(--warm-border); background: linear-gradient(180deg, var(--warm-tint) 0%, #ffffff 28%); }
+    .theory-top { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px dashed var(--border-soft); padding-bottom: 4px; }
+    .theory-title { font-size: 14.5px; font-weight: 800; }
+    .theory-en { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+    .meta-p { font-size: 11.3px; color: var(--ink-secondary); line-height: 1.46; }
+    .meta-p strong { color: var(--ink-primary); }
+    .diagram-panel { margin-top: auto; border-radius: var(--radius-md); padding: 7px 9px; }
+    .sage .diagram-panel { background: var(--sage-tint); border: 1px solid var(--sage-border); }
+    .warm .diagram-panel { background: var(--warm-tint); border: 1px solid var(--warm-border); }
+    .diagram-caption { font-size: 10.5px; font-weight: 800; margin-bottom: 4px; }
+    .sage .diagram-caption { color: var(--sage-deep); } .warm .diagram-caption { color: var(--warm-deep); }
+    .table-wrap { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); overflow: hidden; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 11.5px; line-height: 1.42; }
+    table.cmp th { padding: 6px 9px; text-align: left; font-weight: 800; border-bottom: 1.5px solid var(--border-soft); }
+    table.cmp th:nth-child(1) { width: 19%; background: #f4f0e6; color: var(--ink-secondary); }
+    table.cmp th:nth-child(2) { width: 40.5%; background: var(--sage-badge); color: var(--sage-deep); }
+    table.cmp th:nth-child(3) { width: 40.5%; background: var(--warm-badge); color: var(--warm-deep); }
+    table.cmp td { padding: 5.5px 9px; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+    table.cmp tr:last-child td { border-bottom: none; }
+    table.cmp td:nth-child(1) { font-weight: 700; background: #fbf9f4; border-right: 1px solid var(--border-subtle); }
+    table.cmp td:nth-child(2) { border-right: 1px solid var(--border-subtle); }
+    .four-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .mini-card { background: #fff; border: 1px solid var(--border-soft); border-top: 3px solid var(--sage-mid); border-radius: var(--radius-md); padding: 7px 8px; }
+    .mini-card.warm { border-top-color: var(--warm-mid); }
+    .mini-card h3 { font-size: 11.8px; font-weight: 800; margin-bottom: 2px; }
+    .mini-card p { font-size: 10.6px; color: var(--ink-secondary); line-height: 1.4; }
+    .mnemonic { background: #fffdf7; border: 1.5px solid var(--honey-border); border-radius: var(--radius-lg); padding: 9px 11px; }
+    .mn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 11.4px; }
+    .mn-item { display: flex; gap: 7px; align-items: flex-start; }
+    .mn-pill { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-top: 1px; }
+    .mn-pill.sage { background: var(--sage-badge); color: var(--sage-deep); }
+    .mn-pill.warm { background: var(--warm-badge); color: var(--warm-deep); }
+    .card-footer { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; font-size: 10.2px; color: var(--ink-muted); }
+    .supplement { width: 210mm; max-width: 100%; margin: 20px auto 0; display: flex; flex-direction: column; gap: 10px; }
+    .supp-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+    .supp-head h2 { font-size: 14.5px; font-weight: 800; }
+    .supp-pill { font-size: 11px; font-weight: 800; color: var(--honey-deep); background: var(--honey-tint); border: 1px solid var(--honey-border); padding: 2px 9px; border-radius: 999px; }
+    details.supp-box { background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); overflow: hidden; }
+    details.supp-box summary { list-style: none; cursor: pointer; padding: 11px 15px; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    details.supp-box summary::-webkit-details-marker { display: none; }
+    .supp-body { padding: 10px 15px 15px; border-top: 1px dashed var(--border-soft); font-size: 12.2px; line-height: 1.6; color: var(--ink-secondary); }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print, .supplement { display: none !important; }
+      .a4-sheet { box-shadow: none; border: none; border-radius: 0; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-meta"><span class="toolbar-dot"></span> CARD #004 · 測驗與評量 · 風格 A 清新教育講義風</div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="toggleAll">展開全部補充</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">列印／存成 PDF</button>
+    </div>
+  </div>
+
+  <main class="a4-sheet">
+    <header>
+      <div class="header-top">
+        <span class="cat-pill">測驗與評量 ／ 評量參照架構</span>
+        <span class="card-id">CARD #004</span>
+      </div>
+      <div class="title-row">
+        <h1><span class="c-sage">常模參照評量</span><span class="c-vs">vs.</span><span class="c-warm">標準參照評量</span></h1>
+        <span class="subtitle">相對排名（NRT）與精熟達成（CRT）核心比較</span>
+      </div>
+      <div class="tldr">
+        <span class="tldr-badge">一句話秒懂</span>
+        <strong>常模參照（NRT）</strong>是「跟別人比」，看你在團體中排第幾名；<strong>標準參照（CRT）</strong>是「跟精熟標準比」，看你是否已學會教學目標。
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">1</span><h2>評量機制與分配曲線圖解</h2><span class="sec-note">看分配形狀秒辨類型</span></div>
+      <div class="two-col">
+        <div class="theory-box sage">
+          <div class="theory-top"><span class="theory-title c-sage">常模參照評量（NRT）</span><span class="theory-en">Norm-Referenced</span></div>
+          <p class="meta-p"><strong>核心比喻</strong>：團體賽跑排行榜（重個體在團體中的相對地位）。</p>
+          <p class="meta-p"><strong>分數轉換</strong>：原始分 $\rightarrow$ PR、$Z$ 分數、$T$ 分數、離差智商、標準九。</p>
+          <div class="diagram-panel">
+            <div class="diagram-caption">期待分配：常態鐘形分配（拉開高分與低分差距）</div>
+            <svg viewBox="0 0 320 82" width="100%" height="76" aria-label="常態分配曲線">
+              <path d="M 18 68 C 78 68, 112 12, 160 12 C 208 12, 242 68, 302 68" fill="rgba(54,98,82,0.16)" stroke="#366252" stroke-width="2.5"/>
+              <line x1="160" y1="12" x2="160" y2="68" stroke="#366252" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="160" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#366252">平均數居中（P ≈ 0.50、高鑑別度 D）</text>
+            </svg>
+          </div>
+        </div>
+        <div class="theory-box warm">
+          <div class="theory-top"><span class="theory-title c-warm">標準參照評量（CRT）</span><span class="theory-en">Criterion-Referenced</span></div>
+          <p class="meta-p"><strong>核心比喻</strong>：闖關檢定門檻（重個人對目標的絕對精熟度）。</p>
+          <p class="meta-p"><strong>結果判讀</strong>：對照預設效標 $\rightarrow$ 通過／未通過、精熟／基礎／待加強。</p>
+          <div class="diagram-panel">
+            <div class="diagram-caption">期待分配：負偏態分配（多數學生突破精熟門檻）</div>
+            <svg viewBox="0 0 320 82" width="100%" height="76" aria-label="負偏態精熟曲線">
+              <path d="M 18 68 C 110 68, 195 62, 238 14 C 264 12, 286 44, 302 68" fill="rgba(188,90,44,0.18)" stroke="#bc5a2c" stroke-width="2.5"/>
+              <line x1="208" y1="10" x2="208" y2="68" stroke="#bc5a2c" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="205" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="#bc5a2c">精熟門檻（全班達標即教學成功）</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">2</span><h2>教甄高頻核心比較表</h2><span class="sec-note">初試選擇題必考 6 維度</span></div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th>比較向度</th><th>常模參照評量（NRT）</th><th>標準參照評量（CRT）</th></tr></thead>
+          <tbody>
+            <tr><td>解釋基準</td><td>與<strong>團體常模</strong>比較（相對標準）</td><td>與<strong>事先訂定之學習目標與標準</strong>比較（絕對標準）</td></tr>
+            <tr><td>主要目的</td><td>選拔甄試、能力分組、了解個體相對地位</td><td>檢核精熟、診斷學習困難、規劃補救教學</td></tr>
+            <tr><td>命題範圍</td><td>涵蓋範圍廣，每一小目標出題數少</td><td>聚焦特定單元，每一核心目標出多道同質題</td></tr>
+            <tr><td>難度與鑑別度</td><td>偏好適中難度（$P \approx 0.50$）、要求<strong>高鑑別度 $D$</strong></td><td>難度依目標而定，<strong>不強求高鑑別度</strong></td></tr>
+            <tr><td>信度檢核法</td><td>傳統相關係數（重測、折半、Cronbach's $\alpha$）</td><td>分類一致性指標（一致率 $P_A$、Cohen's $\kappa$）</td></tr>
+            <tr><td>現場與考試實例</td><td>國小教甄初試、大學學測、智力測驗、段考排名</td><td>單元精熟小考、國小泳技檢定、駕照筆試、會考等級</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">3</span><h2>四大關鍵分數與指標速記</h2><span class="sec-note">常模換算 × 精熟判讀</span></div>
+      <div class="four-grid">
+        <div class="mini-card"><h3>百分等級（PR）</h3><p>屬於順序量尺，代表贏過多少百分比的常模團體成員（NRT 常見）。</p></div>
+        <div class="mini-card"><h3>標準分數（$Z / T$）</h3><p>$Z = \frac{X-\bar{X}}{SD}$；$T = 10Z + 50$，等距呈現相對位置。</p></div>
+        <div class="mini-card warm"><h3>精熟門檻（Cutoff）</h3><p>教學前即設定的及格線（如答對 80%），不隨同儕高低浮動。</p></div>
+        <div class="mini-card warm"><h3>$D = 0$ 的真相</h3><p>在 CRT 中若全班皆學會而 $D=0$，代表教學非常成功，非劣質試題！</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">4</span><h2>考場判題口訣 × 115 年國小教檢實戰驗證</h2></div>
+      <div class="mnemonic">
+        <div class="mn-grid">
+          <div class="mn-item">
+            <span class="mn-pill sage">速記口訣</span>
+            <div><strong>「比排名找常模（NRT）、比精熟找標準（CRT）」</strong>。題目出現「排名、百分比、選拔、常態分配」選 NRT；出現「精熟、檢核目標、不互比」選 CRT。</div>
+          </div>
+          <div class="mn-item">
+            <span class="mn-pill warm">115 教檢 Q4</span>
+            <div>《課程教學與評量》第 4 題：「依事先訂定的學習目標與表現標準，檢視是否習得，<strong>而非進行學生間比較</strong>」$\rightarrow$ 官方正解 <strong>(D) 標準參照評量</strong>。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="card-footer">
+      <span>AI 教甄智慧學習平台｜#004 常模參照評量 vs. 標準參照評量</span>
+      <span>下方附可收合進階補充區域（列印時自動隱藏）</span>
+    </footer>
+  </main>
+
+  <section class="supplement no-print">
+    <div class="supp-head"><h2>進階補充區域（考場延伸考點）</h2><span class="supp-pill">點擊展開詳閱</span></div>
+    <details class="supp-box">
+      <summary><span>補充 1：為何 CRT 不適用傳統 Cronbach's α 估計信度？</span><span>▼</span></summary>
+      <div class="supp-body">
+        傳統信度（如重測相關、折半、KR-20、Cronbach's $\alpha$）的數學基礎依賴「受試者分數變異數夠大」。但 CRT 教學成功後，全班分數高度集中於高分區（變異趨近於 0），此時傳統相關係數會被嚴重低估；因此 CRT 改採「兩次施測對『精熟／未精熟』分類結果是否一致」的指標，包括觀察一致率 $P_A$ 與扣除隨機猜中機率的 <strong>Cohen's Kappa（$\kappa$）</strong>。
+      </div>
+    </details>
+    <details class="supp-box">
+      <summary><span>補充 2：國中教育會考屬於 NRT 還是 CRT？</span><span>▼</span></summary>
+      <div class="supp-body">
+        國中教育會考的「精熟、基礎、待加強」三等級劃分係依據事先訂定之能力表現標準，屬於<strong>標準參照評量（CRT）</strong>精神；但當免試入學超額比序進一步細分標示（如 A++、A+）或參採團體累積人數區間時，則兼含部分常模排序功能。教甄命題若問「三等級能力標示本身」，優先歸類為標準參照評量。
+      </div>
+    </details>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+      }
+      const btn = document.getElementById("toggleAll");
+      const boxes = Array.from(document.querySelectorAll("details.supp-box"));
+      btn.addEventListener("click", () => {
+        const allOpen = boxes.every((b) => b.open);
+        boxes.forEach((b) => (b.open = !allOpen));
+        btn.textContent = allOpen ? "展開全部補充" : "收合全部補充";
+      });
+    });
+  </script>
+</body>
+</html>
