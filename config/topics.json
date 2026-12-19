@@ -1,0 +1,187 @@
+[
+  {
+    "id": "topic-piaget-vygotsky",
+    "title": "皮亞傑 × 維高斯基 × 動態評量（跨科樞紐）",
+    "subject": "edu-psych",
+    "tags": ["Piaget", "Vygotsky", "ZPD", "鷹架", "私我語言", "動態評量"],
+    "summary": "整合教心認知發展筆記、#002 單頁講義與手繪 PNG 圖卡、115 年教檢官方第 1／6 題，並跨科延伸至測評考科《動態評量》。",
+    "noteIds": [
+      "edu-psych/piaget-vygotsky",
+      "edu-psych/piaget-cognitive-development",
+      "edu-psych/vygotsky-zpd",
+      "measurement/教學評量類型與多元替代評量"
+    ],
+    "slideIds": ["slide-measurement-core"],
+    "cardIds": ["card-002-piaget-vs-vygotsky"],
+    "crossSubjectHint": "跨科關聯：教育心理學（認知建構與 ZPD）⇄ 測驗與評量（動態評量前測－教學－後測）。"
+  },
+  {
+    "id": "topic-conditioning-behavior",
+    "title": "古典制約 × 操作制約 × 行為改變技術（跨科樞紐）",
+    "subject": "edu-psych",
+    "tags": ["Pavlov", "Skinner", "Thorndike", "增強時制", "行為改變技術", "代幣制"],
+    "summary": "從行為主義學習理論一路串聯至輔導實務的系統減敏感法與代幣制，搭配 #001 學習圖卡與 1:1 社群速查海報。",
+    "noteIds": [
+      "edu-psych/conditioning-comparison",
+      "edu-psych/classical-conditioning",
+      "edu-psych/operant-conditioning",
+      "edu-psych/reinforcement-schedules",
+      "edu-psych/thorndike-connectionism",
+      "philosophy/桑代克與近代教育心理學家",
+      "counseling/認知與行為治療學派全解析"
+    ],
+    "slideIds": ["slide-counseling-core"],
+    "cardIds": ["card-001-classical-vs-operant", "social-poster-001"],
+    "crossSubjectHint": "跨科關聯：教育心理學（制約與桑代克三定律）⇄ 教育人物（桑代克）⇄ 輔導原理（行為治療）。"
+  },
+  {
+    "id": "topic-motivation-organization",
+    "title": "學習動機 × 成就目標 × 組織工作激勵（跨科樞紐）",
+    "subject": "edu-psych",
+    "tags": ["精熟目標", "表現目標", "Maslow", "Vroom", "公道理論", "工作激勵"],
+    "summary": "串聯教心成就目標、馬斯洛需求層次與教育行政組織激勵理論，整合 #003 圖卡、行政考點手帳與 115 年教檢公道理論真題。",
+    "noteIds": [
+      "edu-psych/motivation-goals",
+      "edu-psych/maslow-humanism",
+      "edu-psych/attribution-theory",
+      "administration/工作激勵理論與組織行為"
+    ],
+    "slideIds": ["slide-administration-core"],
+    "cardIds": ["card-003-mastery-vs-performance"],
+    "crossSubjectHint": "跨科關聯：教育心理學（學習動機與需求層次）⇄ 教育行政（內容與過程學派激勵理論）。"
+  },
+  {
+    "id": "topic-social-learning-efficacy",
+    "title": "班度拉觀察學習、三元交互與自我效能",
+    "subject": "edu-psych",
+    "tags": ["Bandura", "三元交互決定論", "自我效能", "自我調整學習", "115教檢疑義釋復"],
+    "summary": "對應 115 年國小教檢第 22 題官方試題疑義釋復經典考點，深度辨析個人、行為與環境之「雙向交互」而非單向因果。",
+    "noteIds": [
+      "edu-psych/observational-learning",
+      "edu-psych/self-efficacy",
+      "edu-psych/self-regulated-learning"
+    ],
+    "slideIds": [],
+    "cardIds": [],
+    "crossSubjectHint": "收錄 115 年教檢官方試題疑義釋復表權威解析，釐清 (C) 交互循環 vs. (B) 單向影響陷阱。"
+  },
+  {
+    "id": "topic-measurement-core",
+    "title": "測驗信效度、常模／標準參照與試題分析",
+    "subject": "measurement",
+    "tags": ["信度", "效度", "SEM", "常模參照", "標準參照", "鑑別度", "115教檢真題"],
+    "summary": "教甄投報率最高的計算與觀念核心！整合測評核心筆記、《測驗評量手帳》簡報與 115 教檢第 4、18、25 題官方真題。",
+    "noteIds": [
+      "measurement/常模參照vs標準參照大對照",
+      "measurement/測驗信度理論與測量標準誤",
+      "measurement/測驗效度理論與內外在效度",
+      "measurement/紙筆測驗命題原則與試題分析",
+      "measurement/國小教甄測驗評量計算題與題眼庫"
+    ],
+    "slideIds": ["slide-measurement-core"],
+    "cardIds": ["card-004-nrt-vs-crt", "card-005-reliability-vs-validity", "social-poster-002"],
+    "crossSubjectHint": "已完整串聯《測驗評量 16:9 教學簡報》、#004 常模／標準與 #005 信度／效度雙圖卡、IG 1:1 速查卡與 115 教檢第 4、18、25 題！"
+  },
+  {
+    "id": "topic-counseling-schools",
+    "title": "十大諮商學派、完形覺察與後現代敘事治療",
+    "subject": "counseling",
+    "tags": ["完形治療", "空椅法", "敘事治療", "問題外化", "SFBT", "現實治療", "115教檢疑義釋復"],
+    "summary": "整合經典與後現代諮商學派筆記、橫向大對照表、《輔導原理手帳》與 115 教檢第 18、19、23 題（含完形 vs. 現實治療官方釋復）。",
+    "noteIds": [
+      "counseling/四大經典諮商學派理論精萃",
+      "counseling/後現代諮商與焦點解決治療",
+      "counseling/諮商心理學派大對照表",
+      "counseling/國小教甄輔導原理必背口訣與題眼庫"
+    ],
+    "slideIds": ["slide-counseling-core"],
+    "cardIds": [],
+    "crossSubjectHint": "內含 115 年教檢第 23 題官方疑義釋復解析，精準辨析完形「當下感受」vs. 現實治療「目標行為評估」。"
+  },
+  {
+    "id": "topic-humanism-freud-cross",
+    "title": "佛洛伊德防衛機轉與羅傑斯個人中心（跨科樞紐）",
+    "subject": "counseling",
+    "tags": ["Freud", "防衛機轉", "Rogers", "個人中心", "同理心", "人本主義"],
+    "summary": "打通教育心理學人格／人本單元與輔導原理諮商學派的交集核心，一次看懂教學現場與諮商室的差異應用。",
+    "noteIds": [
+      "edu-psych/freud-personality",
+      "edu-psych/defense-mechanisms",
+      "edu-psych/rogers-combs",
+      "counseling/四大經典諮商學派理論精萃",
+      "counseling/青少年發展理論與認知社會化"
+    ],
+    "slideIds": ["slide-counseling-core"],
+    "cardIds": [],
+    "crossSubjectHint": "跨科關聯：教育心理學（人格與學生中心教學）⇄ 輔導原理（精神分析與個人中心諮商態度）。"
+  },
+  {
+    "id": "topic-admin-leadership",
+    "title": "教育領導理論演進與學校組織文化",
+    "subject": "administration",
+    "tags": ["分布領導", "轉型領導", "情境領導", "Schein組織文化", "科層體制", "115教檢真題"],
+    "summary": "整合教育領導大對照、學校組織文化與行政理論流派，搭配《教育行政手帳》與 115 教檢第 22、23 題官方試題。",
+    "noteIds": [
+      "administration/教育領導理論演進與新型領導",
+      "administration/教育領導理論大對照",
+      "administration/學校組織理論與型態分類",
+      "administration/教育行政人物與口訣秒殺庫"
+    ],
+    "slideIds": ["slide-administration-core"],
+    "cardIds": [],
+    "crossSubjectHint": "直擊 115 年教檢「分布領導」與「謝恩組織文化：文物及創制」高頻實務情境題。"
+  },
+  {
+    "id": "topic-sociology-paradigms",
+    "title": "教育社會學三大派典與文化再製",
+    "subject": "sociology",
+    "tags": ["結構功能論", "衝突理論", "符號互動論", "Goffman印象管理", "布迪爾", "伯恩斯坦"],
+    "summary": "掌握和諧論、衝突論、解釋論三大派典橫向對照，直連高夫曼戲劇論與 115 教檢第 11、12、17 題官方真題。",
+    "noteIds": [
+      "sociology/和諧論vs衝突論vs解釋論",
+      "sociology/結構功能論",
+      "sociology/衝突理論",
+      "sociology/符號互動論",
+      "sociology/布迪爾",
+      "sociology/伯恩斯坦",
+      "sociology/國小教甄教育社會學高頻題眼與破題指南"
+    ],
+    "slideIds": [],
+    "cardIds": [],
+    "crossSubjectHint": "一次整合三大派典核心理論與題眼庫，並附純教社《教育社會學重點複習》筆記大綱。"
+  },
+  {
+    "id": "topic-chinese-western-scholars",
+    "title": "中西教育人物、哲學流派與知識論（跨科總覽）",
+    "subject": "philosophy",
+    "tags": ["孔孟荀墨", "福祿貝爾", "杜威", "知識論直觀", "教育之父秒殺", "115教檢疑義釋復"],
+    "summary": "串聯中西經典教育哲人、四大教育哲學思潮、《中西人物哲學手帳》與 115 教檢第 3、4、7 題（含直觀 vs. 感官官方釋復）。",
+    "noteIds": [
+      "philosophy/西洋教育哲學核心流派",
+      "philosophy/西洋教育哲學流派大對照",
+      "philosophy/孔孟荀墨",
+      "philosophy/福祿貝爾",
+      "philosophy/杜威",
+      "philosophy/教育人物稱號與之父秒殺庫"
+    ],
+    "slideIds": ["slide-philosophy-core"],
+    "cardIds": [],
+    "crossSubjectHint": "搭配《中西人物哲學手帳》與 115 教檢第 7 題阿基米德「直觀」官方釋復，強化知識論判題精準度。"
+  },
+  {
+    "id": "topic-educational-effects-cross",
+    "title": "教育心理與研究常見效應全解析（跨科樞紐）",
+    "subject": "edu-psych",
+    "tags": ["比馬龍效應", "霍桑效應", "月暈效應", "強亨利效應", "內外在效度"],
+    "summary": "把分散在教心、測評（內外在效度／評定量表誤差）與行政（梅堯霍桑實驗）的經典效應一次打通對照。",
+    "noteIds": [
+      "edu-psych/educational-effects",
+      "measurement/測驗效度理論與內外在效度",
+      "measurement/情意評量與社會計量技術",
+      "administration/教育行政理論流派與演進"
+    ],
+    "slideIds": ["slide-measurement-core", "slide-administration-core"],
+    "cardIds": [],
+    "crossSubjectHint": "跨科關聯：教心常見效應 ⇄ 測評外在效度與評量偏誤 ⇄ 行政行為科學霍桑實驗。"
+  }
+]

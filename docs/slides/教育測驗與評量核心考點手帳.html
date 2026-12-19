@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="hub-native-theme" content="true" />
+  <title>教育測驗與評量｜16:9 日系清新教學簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --desk: #ede9e0;
+      --paper: #fdfbf7;
+      --dot: #dfd7c8;
+      --card: #ffffff;
+      --border: #e4ddd0;
+      --ink: #2a312d;
+      --ink-2: #58635c;
+      --ink-muted: #7f8a83;
+      --sage: #366252;
+      --sage-mid: #4e806e;
+      --sage-tint: #eef5f1;
+      --sage-border: #bdd6c9;
+      --warm: #bc5a2c;
+      --warm-mid: #d67647;
+      --warm-tint: #fdf2ec;
+      --warm-border: #efc4ac;
+      --honey: #785517;
+      --honey-accent: #d4a03e;
+      --honey-tint: #faf3e1;
+      --honey-border: #e9d6a9;
+      --mark: #f7df8f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    /* 外框容器：上為等比縮放 16:9 舞台，下為極簡控制列 */
+    .viewer {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px 56px;
+      position: relative;
+    }
+
+    .stage-wrap {
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    /* 固定 1280x720 日系點陣紙 16:9 投影片 */
+    .slide {
+      display: none;
+      width: 1280px;
+      height: 720px;
+      background: var(--paper);
+      background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+      background-size: 26px 26px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 46px rgba(42, 49, 45, 0.12);
+      position: relative;
+      overflow: hidden;
+      padding: 46px 60px 44px;
+      flex-direction: column;
+    }
+    .slide.active { display: flex; }
+
+    /* 頂部雙色和紙細條 */
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--sage) 0 55%, var(--warm) 55% 100%);
+    }
+
+    /* 頁首結構 */
+    .s-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .s-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sage-tint);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chapter-pill.warm {
+      background: var(--warm-tint);
+      color: var(--warm);
+      border-color: var(--warm-border);
+    }
+    .chapter-pill.honey {
+      background: var(--honey-tint);
+      color: var(--honey);
+      border-color: var(--honey-border);
+    }
+    .s-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+    }
+    .s-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .s-lead {
+      font-size: 18px;
+      color: var(--ink-2);
+      margin-top: 6px;
+    }
+    .mark {
+      background: linear-gradient(transparent 58%, var(--mark) 58%);
+      padding: 0 3px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .s-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .s-foot {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* 卡片與格線 */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .split-55-45 { display: grid; grid-template-columns: 1.18fr 0.92fr; gap: 28px; align-items: stretch; }
+    .split-45-55 { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 28px; align-items: stretch; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 14px rgba(42, 49, 45, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.sage { border-top: 5px solid var(--sage); }
+    .card.warm { border-top: 5px solid var(--warm); }
+    .card.honey { background: var(--honey-tint); border: 1.5px dashed var(--honey-border); }
+    .card.sage-soft { background: var(--sage-tint); border-color: var(--sage-border); }
+    .card.warm-soft { background: var(--warm-tint); border-color: var(--warm-border); }
+
+    .card-h {
+      font-family: "Noto Serif TC", serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-h.sage { color: var(--sage); }
+    .card-h.warm { color: var(--warm); }
+    .card-h.honey { color: var(--honey); }
+
+    .bul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 17px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .bul li {
+      position: relative;
+      padding-left: 22px;
+    }
+    .bul li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      font-weight: 900;
+      color: var(--sage);
+    }
+    .bul.warm li::before { color: var(--warm); }
+    .bul strong { color: var(--ink); }
+
+    /* 公式卡 */
+    .formula-box {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .formula-box.honey {
+      background: var(--honey-tint);
+      border: 1.5px dashed var(--honey-border);
+    }
+
+    /* Slide 1 封面專屬 */
+    .cover-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .cover-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.24;
+      color: var(--ink);
+      margin: 18px 0 16px;
+    }
+    .cover-sub {
+      font-size: 21px;
+      color: var(--ink-2);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .cover-tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cover-tag {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Slide 7 互動揭曉題卡 */
+    .quiz-reveal-btn {
+      margin-top: auto;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--sage);
+      background: var(--sage);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .quiz-reveal-btn:hover { filter: brightness(1.08); }
+    .quiz-reveal-btn.warm { background: var(--warm); border-color: var(--warm); }
+    .answer-box {
+      display: none;
+      margin-top: 8px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--honey-tint);
+      border: 1.5px dashed var(--honey-border);
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .answer-box.show { display: block; }
+
+    /* 底部極簡控制列 */
+    .dock {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(253, 251, 247, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 6px 20px rgba(42, 49, 45, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 50;
+    }
+    .dock-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dock-btn:hover:not(:disabled) {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+    .dock-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #d5cdc0;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dot.active {
+      width: 24px;
+      background: var(--sage);
+    }
+    .dock-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      min-width: 54px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewer">
+    <div class="stage-wrap" id="stageWrap">
+
+      <!-- ==================== SLIDE 01：封面 ==================== -->
+      <section class="slide active" data-title="封面｜教育測驗與評量">
+        <div class="cover-wrap">
+          <div>
+            <span class="chapter-pill">📊 國小教甄核心考科 · 視覺化教學簡報</span>
+            <h1 class="cover-title">教育測驗與評量<br>從概念理解到考場破題</h1>
+            <p class="cover-sub">
+              以 8 頁日系教學投影片，一次打通<span class="mark">信度與效度</span>、<span class="mark">常模 vs. 標準參照</span>與<span class="mark">試題分析 P／D 指標</span>，搭配 115 年國小教檢官方真題實戰。
+            </p>
+            <div class="cover-tags">
+              <span class="cover-tag">🎯 信效度與 SEM</span>
+              <span class="cover-tag">⚖️ NRT vs. CRT</span>
+              <span class="cover-tag">📐 試題難度與鑑別度</span>
+              <span class="cover-tag">🏛️ 115 教檢實戰</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center">
+            <!-- 原創日系筆記風格幾何徽章 SVG -->
+            <svg viewBox="0 0 320 340" width="310" height="330" aria-hidden="true">
+              <rect x="24" y="20" width="272" height="300" rx="22" fill="#ffffff" stroke="#e4ddd0" stroke-width="2.5"/>
+              <rect x="24" y="20" width="272" height="10" rx="5" fill="#366252"/>
+              <rect x="170" y="20" width="126" height="10" rx="5" fill="#bc5a2c"/>
+              <!-- 標靶小圖 -->
+              <circle cx="110" cy="122" r="46" fill="#eef5f1" stroke="#366252" stroke-width="2.5"/>
+              <circle cx="110" cy="122" r="28" fill="#ffffff" stroke="#4e806e" stroke-width="2"/>
+              <circle cx="110" cy="122" r="11" fill="#bc5a2c"/>
+              <circle cx="106" cy="118" r="3.5" fill="#2a312d"/>
+              <circle cx="115" cy="124" r="3.5" fill="#2a312d"/>
+              <circle cx="109" cy="128" r="3.5" fill="#2a312d"/>
+              <!-- 常態曲線小圖 -->
+              <rect x="172" y="76" width="102" height="92" rx="14" fill="#fdf2ec" stroke="#efc4ac" stroke-width="2"/>
+              <path d="M 184 148 C 202 148, 208 96, 223 96 C 238 96, 244 148, 262 148" fill="none" stroke="#bc5a2c" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="182" y1="152" x2="264" y2="152" stroke="#7f8a83" stroke-width="1.5"/>
+              <!-- 底部公式條 -->
+              <rect x="46" y="196" width="228" height="44" rx="10" fill="#faf3e1" stroke="#e9d6a9" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="160" y="224" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="16" font-weight="800" fill="#785517">X = T + E  ｜  D = PH − PL</text>
+              <text x="160" y="278" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="15" font-weight="700" fill="#58635c">AI 教甄智慧學習平台</text>
+              <text x="160" y="299" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#7f8a83">16:9 Teaching Presentation · 08 Slides</text>
+            </svg>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>操作提示：鍵盤 ← → 或空白鍵翻頁 · 按 F 全螢幕放映</span>
+          <span>01 / 08</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 02：情境導入與學習地圖 ==================== -->
+      <section class="slide" data-title="教室情境導入與學習目標">
+        <div class="s-head">
+          <div>
+            <div class="s-meta">
+              <span class="chapter-pill">CHAPTER 01 · 教學導入</span>
+              <span class="s-num">SLIDE 02 / 08</span>
+            </div>
+            <h2 class="s-title">考卷拿 82 分，老師該怎麼專業解讀？</h2>
+            <p class="s-lead">從一個國小教學現場最常見的家長提問，拆解測驗評量的三大核心能力。</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="split-45-55">
+            <div class="card honey" style="justify-content:center;padding:30px">
+              <div class="card-h honey">💬 國小期中考後的真實提問</div>
+              <p style="font-size:21px;line-height:1.7;color:var(--ink);font-weight:600;margin:10px 0">
+                「老師，我們家孩子數學考 <span class="mark">82 分</span>，這樣算考得好嗎？這份考卷真的測得出他有沒有學會嗎？」
+              </p>
+              <p style="font-size:16px;color:var(--ink-2);line-height:1.65">
+                光看單一原始分數無法回答家長！專業教師必須從<strong>測驗品質、參照標準、試題結構</strong>三個層次做出科學判讀。
+              </p>
+            </div>
+            <div class="card" style="justify-content:center">
+              <div class="card-h sage">🗺️ 本單元三步學習路徑</div>
+              <svg viewBox="0 0 560 320" width="100%" height="300" aria-label="三步學習路徑圖">
+                <!-- Step 1 -->
+                <rect x="10" y="14" width="540" height="82" rx="14" fill="#eef5f1" stroke="#bdd6c9" stroke-width="2"/>
+                <rect x="26" y="34" width="44" height="44" rx="11" fill="#366252"/>
+                <text x="48" y="62" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">01</text>
+                <text x="88" y="48" fill="#2a312d" font-size="20" font-weight="800">這份考卷「穩不穩、準不準」？</text>
+                <text x="88" y="76" fill="#58635c" font-size="15">古典測驗理論 CTT、測量標準誤 SEM、信度 vs. 效度</text>
+                <!-- Arrow 1 -->
+                <path d="M 48 96 L 48 118" stroke="#7f8a83" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <!-- Step 2 -->
+                <rect x="10" y="118" width="540" height="82" rx="14" fill="#fdf2ec" stroke="#efc4ac" stroke-width="2"/>
+                <rect x="26" y="138" width="44" height="44" rx="11" fill="#bc5a2c"/>
+                <text x="48" y="166" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">02</text>
+                <text x="88" y="152" fill="#2a312d" font-size="20" font-weight="800">82 分要「跟誰比」才有意義？</text>
+                <text x="88" y="180" fill="#58635c" font-size="15">常模參照評量（NRT 比排名）vs. 標準參照評量（CRT 比精熟）</text>
+                <!-- Arrow 2 -->
+                <path d="M 48 200 L 48 222" stroke="#7f8a83" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <!-- Step 3 -->
+                <rect x="10" y="222" width="540" height="82" rx="14" fill="#faf3e1" stroke="#e9d6a9" stroke-width="2"/>
+                <rect x="26" y="242" width="44" height="44" rx="11" fill="#d4a03e"/>
+                <text x="48" y="270" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">03</text>
+                <text x="88" y="256" fill="#2a312d" font-size="20" font-weight="800">每道題目出得「好不好」？</text>
+                <text x="88" y="284" fill="#58635c" font-size="15">試題難度 P、鑑別度 D、誘答力判讀與 115 教檢實戰</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>教育測驗與評量 · 教學導入</span>
+          <span>02 / 08</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 03：古典測驗理論與信度 ==================== -->
+      <section class="slide" data-title="古典測驗理論 CTT 與測量標準誤 SEM">
+        <div class="s-head">
+          <div>
+            <div class="s-meta">
+              <span class="chapter-pill">CHAPTER 02 · 測驗基石</span>
+              <span class="s-num">SLIDE 03 / 08</span>
+            </div>
+            <h2 class="s-title">古典測驗理論（CTT）與測量標準誤</h2>
+            <p class="s-lead">信度衡量的是測驗分數的<span class="mark">穩定性與一致性</span>——隨機誤差越小，信度越高。</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="split-55-45">
+            <div class="card sage">
+              <div class="card-h sage">📐 三大必考核心公式</div>
+              <div class="formula-box">
+                $$X = T + E \quad \Longrightarrow \quad S_x^2 = S_t^2 + S_e^2$$
+              </div>
+              <p style="font-size:15.5px;color:var(--ink-2);text-align:center">
+                實得分數 $X$ ＝ 真實分數 $T$ ＋ 誤差 $E$；信度 $r_{xx} = \frac{S_t^2}{S_x^2}$（介於 $0 \sim 1$）
+              </p>
+              <div class="formula-box honey">
+                $$SEM = S_x \times \sqrt{1 - r_{xx}}$$
+              </div>
+              <p style="font-size:16px;color:var(--ink);background:var(--sage-tint);padding:12px 14px;border-radius:10px;line-height:1.55">
+                <strong>考場速算範例</strong>：若標準差 $S_x = 10$、信度 $r_{xx} = 0.75$，則 $SEM = 10 \times \sqrt{0.25} = \mathbf{5}$。<br>
+                實得 80 分時，95% 真分數信賴區間為 $80 \pm 1.96 \times 5 = \mathbf{70.2 \sim 89.8}$。
+              </p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <div class="card warm-soft">
+                <div class="card-h warm">⚠️ 系統誤差（固定偏誤）</div>
+                <ul class="bul warm">
+                  <li>例：體重計每次都<strong>固定多秤 2 公斤</strong>，或全班統一加 5 分。</li>
+                  <li>影響：分數排序不變 → <span class="mark">不影響信度，但直接傷害效度</span>。</li>
+                </ul>
+              </div>
+              <div class="card sage-soft">
+                <div class="card-h sage">🌊 隨機誤差（不穩定干擾）</div>
+                <ul class="bul">
+                  <li>例：學生臨時身體不適、猜題、考場突發噪音。</li>
+                  <li>影響：每次測量飄忽不定 → <span class="mark">同時降低信度與效度</span>。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>對應站內筆記：測驗信度理論與測量標準誤</span>
+          <span>03 / 08</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 04：信度 vs 效度（SVG 標靶圖） ==================== -->
+      <section class="slide" data-title="信度 vs. 效度：標靶圖解與三大效度">
+        <div class="s-head">
+          <div>
+            <div class="s-meta">
+              <span class="chapter-pill warm">CHAPTER 02 · 必考辨析</span>
+              <span class="s-num">SLIDE 04 / 08</span>
+            </div>
+            <h2 class="s-title">信度 vs. 效度：穩定不等於準確</h2>
+            <p class="s-lead">信度是效度的<span class="mark">必要非充分條件</span>——效度上限受限於信度的平方根：$r_{xy} \le \sqrt{r_{xx}}$。</p>
+          </div>
+        </div>
+        <div class="s-body" style="gap:18px">
+          <!-- 三組原創 SVG 標靶圖 -->
+          <div class="grid-3">
+            <div class="card" style="align-items:center;text-align:center;padding:16px">
+              <svg viewBox="0 0 150 130" width="136" height="118" aria-label="高信度高效度標靶">
+                <circle cx="75" cy="65" r="54" fill="#eef5f1" stroke="#366252" stroke-width="2"/>
+                <circle cx="75" cy="65" r="34" fill="#ffffff" stroke="#4e806e" stroke-width="2"/>
+                <circle cx="75" cy="65" r="14" fill="#bc5a2c"/>
+                <circle cx="71" cy="62" r="4" fill="#2a312d"/>
+                <circle cx="79" cy="66" r="4" fill="#2a312d"/>
+                <circle cx="74" cy="71" r="4" fill="#2a312d"/>
+                <circle cx="76" cy="59" r="4" fill="#2a312d"/>
+              </svg>
+              <strong style="font-size:18px;color:var(--sage)">高信度 ＋ 高效度</strong>
+              <span style="font-size:14.5px;color:var(--ink-2)">既集中穩定，又精準命中目標紅心</span>
+            </div>
+            <div class="card" style="align-items:center;text-align:center;padding:16px">
+              <svg viewBox="0 0 150 130" width="136" height="118" aria-label="高信度低效度標靶">
+                <circle cx="75" cy="65" r="54" fill="#fdf2ec" stroke="#bc5a2c" stroke-width="2"/>
+                <circle cx="75" cy="65" r="34" fill="#ffffff" stroke="#d67647" stroke-width="2"/>
+                <circle cx="75" cy="65" r="14" fill="#e9d6a9"/>
+                <circle cx="105" cy="36" r="4" fill="#bc5a2c"/>
+                <circle cx="111" cy="42" r="4" fill="#bc5a2c"/>
+                <circle cx="103" cy="45" r="4" fill="#bc5a2c"/>
+                <circle cx="109" cy="34" r="4" fill="#bc5a2c"/>
+              </svg>
+              <strong style="font-size:18px;color:var(--warm)">高信度 ＋ 低效度</strong>
+              <span style="font-size:14.5px;color:var(--ink-2)">穩定但系統偏靶（例：用國文考數學）</span>
+            </div>
+            <div class="card" style="align-items:center;text-align:center;padding:16px">
+              <svg viewBox="0 0 150 130" width="136" height="118" aria-label="低信度低效度標靶">
+                <circle cx="75" cy="65" r="54" fill="#f5f2eb" stroke="#9aa39d" stroke-width="2"/>
+                <circle cx="75" cy="65" r="34" fill="#ffffff" stroke="#c5bfb3" stroke-width="2"/>
+                <circle cx="75" cy="65" r="14" fill="#e4ddd0"/>
+                <circle cx="38" cy="38" r="4" fill="#58635c"/>
+                <circle cx="112" cy="88" r="4" fill="#58635c"/>
+                <circle cx="48" cy="96" r="4" fill="#58635c"/>
+                <circle cx="106" cy="32" r="4" fill="#58635c"/>
+              </svg>
+              <strong style="font-size:18px;color:var(--ink-2)">低信度 ＋ 低效度</strong>
+              <span style="font-size:14.5px;color:var(--ink-2)">落點四散無規律（信度低必無高效度）</span>
+            </div>
+          </div>
+          <!-- 三大效度精簡卡 -->
+          <div class="grid-3">
+            <div class="card sage-soft" style="padding:16px 18px">
+              <strong style="font-size:17px;color:var(--sage)">1. 內容效度（成就測驗最重）</strong>
+              <p style="font-size:15px;color:var(--ink-2)">透過<strong>雙向細目表</strong>檢視試題是否完整涵蓋所有教學目標。</p>
+            </div>
+            <div class="card warm-soft" style="padding:16px 18px">
+              <strong style="font-size:17px;color:var(--warm)">2. 效標關聯效度（同時／預測）</strong>
+              <p style="font-size:15px;color:var(--ink-2)">檢視測驗分數與外在客觀效標（如未來學業表現）之相關。</p>
+            </div>
+            <div class="card honey" style="padding:16px 18px">
+              <strong style="font-size:17px;color:var(--honey)">3. 構念效度（心理特質最重）</strong>
+              <p style="font-size:15px;color:var(--ink-2)">檢驗測驗是否真正測出抽象理論特質（聚斂／區辨／因素分析）。</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>對應站內筆記：測驗效度理論與內外在效度（效度高必信度高，反之不必然）</span>
+          <span>04 / 08</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 05：常模參照 vs 標準參照 ==================== -->
+      <section class="slide" data-title="常模參照（NRT）vs. 標準參照（CRT）">
+        <div class="s-head">
+          <div>
+            <div class="s-meta">
+              <span class="chapter-pill">CHAPTER 03 · 雙欄對照</span>
+              <span class="s-num">SLIDE 05 / 08</span>
+            </div>
+            <h2 class="s-title">常模參照（NRT）vs. 標準參照（CRT）</h2>
+            <p class="s-lead">一句話分辨：NRT 是<span class="mark">跟別人比相對排名</span>；CRT 是<span class="mark">跟精熟標準比有沒有學會</span>。</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="grid-2">
+            <!-- NRT -->
+            <div class="card sage">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="card-h sage">📊 常模參照評量（NRT）</div>
+                <span class="chapter-pill">比相對地位</span>
+              </div>
+              <svg viewBox="0 0 460 110" width="100%" height="100" aria-label="常態鐘形分配曲線">
+                <rect x="0" y="0" width="460" height="110" rx="10" fill="#eef5f1"/>
+                <path d="M 35 92 C 110 92, 160 18, 230 18 C 300 18, 350 92, 425 92" fill="rgba(54,98,82,0.16)" stroke="#366252" stroke-width="3"/>
+                <line x1="230" y1="18" x2="230" y2="92" stroke="#366252" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="230" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#366252">期待呈「常態分配」（拉開差異）</text>
+              </svg>
+              <ul class="bul">
+                <li><strong>評量目的</strong>：選拔人才、甄試排名、了解在團體中的位置。</li>
+                <li><strong>理想試題</strong>：難度適中（$P \approx 0.50$）、追求<strong>高鑑別度</strong>。</li>
+                <li><strong>分數呈現</strong>：百分等級（PR）、Z 分數、T 分數、標準九。</li>
+                <li><strong>常見實例</strong>：國小教甄初試、大學學測、智力測驗。</li>
+              </ul>
+            </div>
+            <!-- CRT -->
+            <div class="card warm">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="card-h warm">🎯 標準參照評量（CRT）</div>
+                <span class="chapter-pill warm">比精熟標準</span>
+              </div>
+              <svg viewBox="0 0 460 110" width="100%" height="100" aria-label="負偏態精熟分配曲線">
+                <rect x="0" y="0" width="460" height="110" rx="10" fill="#fdf2ec"/>
+                <path d="M 35 92 C 150 92, 270 86, 335 20 C 370 18, 405 62, 425 92" fill="rgba(188,90,44,0.18)" stroke="#bc5a2c" stroke-width="3"/>
+                <line x1="295" y1="14" x2="295" y2="92" stroke="#bc5a2c" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="295" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#bc5a2c">期待呈「負偏態」（多數學生達精熟門檻）</text>
+              </svg>
+              <ul class="bul warm">
+                <li><strong>評量目的</strong>：檢核精熟程度、診斷學習困難、補救教學。</li>
+                <li><strong>理想試題</strong>：緊扣教學目標，<strong>不強求高鑑別度</strong>（全會最好）。</li>
+                <li><strong>分數呈現</strong>：通過／未通過、精熟／基礎／待加強、答對率。</li>
+                <li><strong>常見實例</strong>：單元精熟小考、國小泳技檢定、駕照筆試。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>對應站內筆記：常模參照 vs 標準參照大對照（第四階段同步產出專屬學習圖卡）</span>
+          <span>05 / 08</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 06：試題分析 P 與 D ==================== -->
+      <section class="slide" data-title="試題分析：難度 P 與鑑別度 D">
+        <div class="s-head">
+          <div>
+            <div class="s-meta">
+              <span class="chapter-pill">CHAPTER 04 · 命題工具</span>
+              <span class="s-num">SLIDE 06 / 08</span>
+            </div>
+            <h2 class="s-title">試題分析雙核心：難度 $P$ × 鑑別度 $D$</h2>
+            <p class="s-lead">採用 Kelly <strong>上下 27% 高低分組法</strong>計算，找出真正能區分程度的好題目。</p>
+          </div>
+        </div>
+        <div class="s-body" style="gap:14px">
+          <div class="grid-2" style="gap:20px">
+            <div class="card sage" style="padding:18px 22px">
+              <div class="card-h sage">📉 試題難度（Difficulty, $P$）</div>
+              <div class="formula-box" style="padding:10px 14px">$$P = \frac{P_H + P_L}{2} \quad (0.00 \sim 1.00)$$</div>
+              <ul class="bul" style="font-size:16px;gap:8px">
+                <li><strong>反直覺提醒</strong>：$P$ 值代表「答對率」，所以<strong>$P$ 越大越簡單</strong>，$P$ 越小越困難。</li>
+                <li>常模測驗理想值為 $P \approx 0.50$（難度適中時，鑑別度上限最大）。</li>
+              </ul>
+            </div>
+            <div class="card warm" style="padding:18px 22px">
+              <div class="card-h warm">📈 試題鑑別度（Discrimination, $D$）</div>
+              <div class="formula-box" style="padding:10px 14px">$$D = P_H - P_L \quad (-1.00 \sim +1.00)$$</div>
+              <ul class="bul warm" style="font-size:16px;gap:8px">
+                <li><strong>核心判斷</strong>：高分組答對率遠高於低分組 → 鑑別度高。</li>
+                <li><strong>必考陷阱</strong>：全班全對或全錯時，$D = 0$（完全無鑑別力）；若 $D < 0$ 稱為「反向鑑別」，必須淘汰！</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Ebel 鑑別度紅綠燈量尺 SVG -->
+          <div class="card" style="padding:14px 22px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong style="font-size:17px;color:var(--ink)">🚦 Ebel 試題鑑別度品質判讀量尺 ＋ 誘答力原則</strong>
+              <span style="font-size:14.5px;color:var(--warm);font-weight:700">誘答力：低分組選錯選項的人數應「多於」高分組</span>
+            </div>
+            <svg viewBox="0 0 1100 72" width="100%" height="68" aria-label="鑑別度判讀量尺">
+              <rect x="0" y="10" width="280" height="48" rx="10" fill="#fdf2ec" stroke="#efc4ac" stroke-width="2"/>
+              <text x="140" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#bc5a2c">D &lt; 0.20（或負值）</text>
+              <text x="140" y="50" text-anchor="middle" font-size="13" fill="#58635c">劣質題目 · 應立即淘汰重寫</text>
+
+              <rect x="296" y="10" width="380" height="48" rx="10" fill="#faf3e1" stroke="#e9d6a9" stroke-width="2"/>
+              <text x="486" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#785517">0.20 ≤ D ≤ 0.39</text>
+              <text x="486" y="50" text-anchor="middle" font-size="13" fill="#58635c">尚可接受 · 建議微調題幹或誘答選項</text>
+
+              <rect x="692" y="10" width="408" height="48" rx="10" fill="#eef5f1" stroke="#bdd6c9" stroke-width="2"/>
+              <text x="896" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#366252">D ≥ 0.40</text>
+              <text x="896" y="50" text-anchor="middle" font-size="13" fill="#2a312d">優良試題 · 直接納入正式題庫</text>
+            </svg>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>對應站內筆記：紙筆測驗命題原則與試題分析</span>
+          <span>06 / 08</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 07：115 教檢官方真題互動實戰 ==================== -->
+      <section class="slide" data-title="115 年國小教檢官方真題實戰">
+        <div class="s-head">
+          <div>
+            <div class="s-meta">
+              <span class="chapter-pill warm">CHAPTER 05 · 真題演練</span>
+              <span class="s-num">SLIDE 07 / 08</span>
+            </div>
+            <h2 class="s-title">115 年國小教檢真題：即學即用！</h2>
+            <p class="s-lead">用剛才學到的兩大核心概念，挑戰 115 年度《課程教學與評量》官方選擇題（點擊按鈕揭曉解析）。</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="grid-2">
+            <!-- 真題 1 -->
+            <div class="card sage">
+              <span class="chapter-pill">🏛️ 115 教檢｜課程教學與評量 第 4 題</span>
+              <p style="font-size:17px;line-height:1.65;color:var(--ink);font-weight:600">
+                方老師在課程結束後，依據<strong>事先訂定的學習目標與表現標準</strong>，檢視學生是否已習得特定知識與技能，<strong>而非進行學生間的比較</strong>。方老師的評量方式屬於下列何者？
+              </p>
+              <p style="font-size:15.5px;color:var(--ink-2)">
+                (A) 安置性評量　(B) 形成性評量　(C) 常模參照評量　(D) 標準參照評量
+              </p>
+              <div class="answer-box" id="ans1">
+                <strong>✅ 官方正解：(D) 標準參照評量</strong><br>
+                破題關鍵：看到「依事先訂定標準檢視習得」且「非學生間比較」，秒選標準參照（CRT）。
+              </div>
+              <button type="button" class="quiz-reveal-btn" data-reveal="ans1">🔍 點擊揭曉官方答案與破題</button>
+            </div>
+            <!-- 真題 2 -->
+            <div class="card warm">
+              <span class="chapter-pill warm">🏛️ 115 教檢｜課程教學與評量 第 25 題</span>
+              <p style="font-size:17px;line-height:1.65;color:var(--ink);font-weight:600">
+                教學目標含 (1) 同分母、(2) 異分母、(3) <strong>生活情境應用</strong>；但郭老師的總結性測驗只考 60% 同分母與 40% 異分母計算。從<strong>內容效度</strong>來看，下列何者較正確？
+              </p>
+              <p style="font-size:15.5px;color:var(--ink-2)">
+                (A) 內容效度良好，集中基礎計算　(B) 內容效度不足，未能充分涵蓋原定教學目標
+              </p>
+              <div class="answer-box" id="ans2">
+                <strong>✅ 官方正解：(B) 內容效度不足</strong><br>
+                破題關鍵：試題完全遺漏目標 (3)「生活情境應用題」，違反雙向細目表的代表性涵蓋原則。
+              </div>
+              <button type="button" class="quiz-reveal-btn warm" data-reveal="ans2">🔍 點擊揭曉官方答案與破題</button>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>完整 18 題 115 教檢官方試題已收錄於平台「互動題庫」模組</span>
+          <span>07 / 08</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 08：考場口訣總結 ==================== -->
+      <section class="slide" data-title="考場必勝口訣與延伸複習">
+        <div class="s-head">
+          <div>
+            <div class="s-meta">
+              <span class="chapter-pill honey">CHAPTER 06 · 考場總結</span>
+              <span class="s-num">SLIDE 08 / 08</span>
+            </div>
+            <h2 class="s-title">考前三句黃金口訣 ＋ 站內延伸複習</h2>
+            <p class="s-lead">把 8 頁精華濃縮成三張記憶便條，考前翻 30 秒就能穩穩拿分。</p>
+          </div>
+        </div>
+        <div class="s-body" style="gap:24px">
+          <div class="grid-3">
+            <div class="card honey" style="padding:24px">
+              <span class="chapter-pill honey">口訣 01 · 信效度</span>
+              <div class="card-h honey" style="font-size:24px;margin-top:4px">信度看穩定<br>效度看打靶</div>
+              <p style="font-size:16px;color:var(--ink-2);line-height:1.6">
+                系統偏誤只傷效度、隨機誤差雙重傷害；信度是效度的必要非充分條件。
+              </p>
+            </div>
+            <div class="card sage-soft" style="padding:24px">
+              <span class="chapter-pill">口訣 02 · 參照標準</span>
+              <div class="card-h sage" style="font-size:24px;margin-top:4px">比排名找常模<br>比精熟找標準</div>
+              <p style="font-size:16px;color:var(--ink-2);line-height:1.6">
+                NRT 要拉開常態差異（高鑑別）；CRT 要檢核目標達成（負偏態精熟）。
+              </p>
+            </div>
+            <div class="card warm-soft" style="padding:24px">
+              <span class="chapter-pill warm">口訣 03 · 試題分析</span>
+              <div class="card-h warm" style="font-size:24px;margin-top:4px">難度加除二<br>鑑別高減低</div>
+              <p style="font-size:16px;color:var(--ink-2);line-height:1.6">
+                $P$ 越大越簡單；$D \ge 0.40$ 優良，全對全錯皆為零，負值立即淘汰。
+              </p>
+            </div>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;padding:18px 26px">
+            <div>
+              <strong style="font-size:18px;color:var(--sage)">🔗 下一步自主學習建議（串聯平台資源）</strong>
+              <p style="font-size:15.5px;color:var(--ink-2);margin-top:4px">
+                回到主平台「主題樞紐 → 測驗信效度、常模／標準參照與試題分析」，搭配 12 篇深度筆記、專屬對照圖卡與 115 教檢官方題庫完成完整複習閉環！
+              </p>
+            </div>
+            <span class="chapter-pill">🎉 完成本單元簡報</span>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>AI 教甄智慧學習平台 · 測驗與評量 16:9 日系教學簡報</span>
+          <span>08 / 08</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 底部極簡控制列 -->
+  <nav class="dock" aria-label="簡報控制列">
+    <button type="button" class="dock-btn" id="prevBtn">← 上一頁</button>
+    <div class="dots" id="dotsWrap"></div>
+    <span class="dock-counter" id="counter">01 / 08</span>
+    <button type="button" class="dock-btn" id="nextBtn">下一頁 →</button>
+    <button type="button" class="dock-btn" id="fsBtn" title="全螢幕放映 (F)">⛶ 全螢幕</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const stageWrap = document.getElementById("stageWrap");
+      const dotsWrap = document.getElementById("dotsWrap");
+      const counter = document.getElementById("counter");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const fsBtn = document.getElementById("fsBtn");
+      let current = 0;
+
+      // 依視窗大小等比縮放 1280x720 舞台，確保零捲軸、零裁切
+      function scaleStage() {
+        const availW = window.innerWidth - 32;
+        const availH = window.innerHeight - 74;
+        const scale = Math.min(availW / 1280, availH / 720, 1.25);
+        stageWrap.style.transform = `scale(${Math.max(scale, 0.25)})`;
+      }
+
+      function renderDots() {
+        dotsWrap.innerHTML = slides
+          .map((s, i) => `<button type="button" class="dot ${i === current ? "active" : ""}" title="${s.dataset.title || `第 ${i + 1} 頁`}" data-idx="${i}"></button>`)
+          .join("");
+        dotsWrap.querySelectorAll(".dot").forEach((d) => {
+          d.addEventListener("click", () => goTo(Number(d.dataset.idx)));
+        });
+      }
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        renderDots();
+      }
+
+      prevBtn.addEventListener("click", () => goTo(current - 1));
+      nextBtn.addEventListener("click", () => goTo(current + 1));
+      fsBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      document.querySelectorAll("[data-reveal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const box = document.getElementById(btn.getAttribute("data-reveal"));
+          if (!box) return;
+          const shown = box.classList.toggle("show");
+          btn.textContent = shown ? "🔼 收合解析" : "🔍 點擊揭曉官方答案與破題";
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === "f" || e.key === "F") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      window.addEventListener("resize", scaleStage);
+      scaleStage();
+
+      // 支援網址 ?slide=N 或 #slide=N 直接定位頁碼
+      const params = new URLSearchParams(window.location.search);
+      const hashMatch = (window.location.hash || "").match(/slide=(\d+)/);
+      const initial = Number(params.get("slide") || (hashMatch && hashMatch[1])) || 1;
+      goTo(initial - 1);
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

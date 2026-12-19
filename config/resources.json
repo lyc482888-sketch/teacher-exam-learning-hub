@@ -1,0 +1,140 @@
+{
+  "slides": [
+    {
+      "id": "slide-measurement-core",
+      "title": "教育測驗與評量核心教學簡報",
+      "subject": "measurement",
+      "themeLabel": "16:9 日系清新教學簡報",
+      "summary": "全新改版 8 頁 16:9 日系教學簡報（零捲軸、KaTeX 公式、原創 SVG 標靶／曲線／量尺圖解），整合 115 教檢官方真題互動揭曉與口訣總結。",
+      "file": "slides/教育測驗與評量核心考點手帳.html",
+      "topicIds": ["topic-measurement-core"],
+      "source": "teacher-exam-learning-hub（升級改版自 primary-teacher-exam-wiki）"
+    },
+    {
+      "id": "slide-counseling-core",
+      "title": "輔導原理與實務核心教學簡報",
+      "subject": "counseling",
+      "themeLabel": "16:9 日系清新教學簡報",
+      "summary": "8 頁 16:9 日系教學簡報（零捲軸、REBT ABCDEF 流程圖、三級輔導金字塔 SVG），整合 115 教檢第 18／23 題官方疑義釋復實戰。",
+      "file": "slides/輔導原理核心考點與諮商學派手帳.html",
+      "topicIds": ["topic-counseling-schools", "topic-humanism-freud-cross"],
+      "source": "teacher-exam-learning-hub（升級改版自 primary-teacher-exam-wiki）"
+    },
+    {
+      "id": "slide-administration-core",
+      "title": "教育行政與領導理論教學簡報",
+      "subject": "administration",
+      "themeLabel": "16:9 日系清新教學簡報",
+      "summary": "8 頁 16:9 日系教學簡報（四大時期時間軸、Schein 組織文化冰山、KaTeX 激勵與 PERT 公式），整合 115 教檢第 22／23 題官方實戰。",
+      "file": "slides/教育行政核心考點與領導理論手帳.html",
+      "topicIds": ["topic-admin-leadership", "topic-motivation-organization"],
+      "source": "teacher-exam-learning-hub（升級改版自 primary-teacher-exam-wiki）"
+    },
+    {
+      "id": "slide-philosophy-core",
+      "title": "西洋與中國教育人物哲學教學簡報",
+      "subject": "philosophy",
+      "themeLabel": "16:9 日系清新教學簡報",
+      "summary": "8 頁 16:9 日系教學簡報（西洋四大派、之父秒殺圖鑑、中國人性論光譜 SVG 與《學記》預時孫摩），整合 115 教檢第 4／7 題官方釋復。",
+      "file": "slides/西洋與中國教育人物哲學重點手帳.html",
+      "topicIds": ["topic-chinese-western-scholars"],
+      "source": "teacher-exam-learning-hub（升級改版自 primary-teacher-exam-wiki）"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-001-classical-vs-operant",
+      "code": "001",
+      "title": "古典制約 vs. 操作制約",
+      "subtitle": "行為主義學習理論核心比較與判題步驟",
+      "subject": "edu-psych",
+      "kind": "study-card",
+      "summary": "一頁釐清巴夫洛夫刺激配對 vs. 史金納行為後果，附單頁可列印 A4 講義（含可收合補充區）與 300 DPI 手繪視覺圖卡。",
+      "htmlFile": "cards/html/001-classical-vs-operant-conditioning.html",
+      "pngFile": "cards/png/001-classical-vs-operant-conditioning.png",
+      "topicIds": ["topic-conditioning-behavior"],
+      "source": "edu-study-cards"
+    },
+    {
+      "id": "card-002-piaget-vs-vygotsky",
+      "code": "002",
+      "title": "皮亞傑 vs. 維高斯基",
+      "subtitle": "認知建構論與社會文化論核心比較",
+      "subject": "edu-psych",
+      "kind": "study-card",
+      "summary": "一頁秒懂小科學家 vs. 文化中的小徒弟，附單頁可列印 A4 講義與 300 DPI 手繪視覺筆記 PNG，並直接串聯 115 教檢真題。",
+      "htmlFile": "cards/html/002-piaget-vs-vygotsky.html",
+      "pngFile": "cards/png/002-piaget-vs-vygotsky.png",
+      "topicIds": ["topic-piaget-vygotsky"],
+      "source": "edu-study-cards"
+    },
+    {
+      "id": "card-003-mastery-vs-performance",
+      "code": "003",
+      "title": "精熟目標 vs. 表現目標",
+      "subtitle": "成就目標理論與內在／外在動機整合比較",
+      "subject": "edu-psych",
+      "kind": "study-card",
+      "summary": "一頁對照「跟自己比（成長心態）」vs.「跟別人比（定型心態）」，附單頁 A4 講義與 300 DPI 手繪視覺圖卡。",
+      "htmlFile": "cards/html/003-mastery-vs-performance-goals.html",
+      "pngFile": "cards/png/003-mastery-vs-performance-goals.png",
+      "topicIds": ["topic-motivation-organization"],
+      "source": "edu-study-cards"
+    },
+    {
+      "id": "card-004-nrt-vs-crt",
+      "code": "004",
+      "title": "常模參照評量 vs. 標準參照評量",
+      "subtitle": "相對排名（NRT）與精熟達成（CRT）核心比較",
+      "subject": "measurement",
+      "kind": "study-card",
+      "summary": "一頁分辨比排名（常態分配）vs. 比精熟（負偏態），附單頁可列印 A4 講義、AI 原創手繪插圖 300 DPI PNG 與 115 教檢 Q4 實戰驗證。",
+      "htmlFile": "cards/html/004-nrt-vs-crt.html",
+      "pngFile": "cards/png/004-nrt-vs-crt.png",
+      "topicIds": ["topic-measurement-core"],
+      "source": "teacher-exam-learning-hub（第四階段新製）"
+    },
+    {
+      "id": "card-005-reliability-vs-validity",
+      "code": "005",
+      "title": "測驗信度 vs. 測驗效度",
+      "subtitle": "穩定一致性、測量準確性與誤差來源核心比較",
+      "subject": "measurement",
+      "kind": "study-card",
+      "summary": "以三組標靶視覺圖解打通信效度邏輯、系統／隨機誤差差異、SEM 與效度上限公式，並直接串聯 115 教檢 Q25 內容效度真題。",
+      "htmlFile": "cards/html/005-reliability-vs-validity.html",
+      "pngFile": "cards/png/005-reliability-vs-validity.png",
+      "topicIds": ["topic-measurement-core"],
+      "source": "teacher-exam-learning-hub（第四階段新製）"
+    },
+    {
+      "id": "social-poster-001",
+      "code": "IG-01",
+      "title": "教甄教心社群速查小海報（1:1）",
+      "subtitle": "適合 IG 貼文分享之 2160×2160 手繪筆記風圖卡",
+      "subject": "edu-psych",
+      "kind": "social-poster",
+      "summary": "既有 1:1 社群速查海報，提供一鍵複製 IG 貼文參考文案與高解析 PNG 下載。",
+      "htmlFile": "",
+      "pngFile": "cards/png/social-poster-1x1.png",
+      "topicIds": ["topic-conditioning-behavior", "topic-piaget-vygotsky"],
+      "socialCaption": "【國小教甄速記】考場超愛考的教育心理學對照，一張圖抓出關鍵差異！📌 收藏這張 1:1 速查卡，考前翻 30 秒穩拿選擇題分數。#國小教甄 #教育專業科目 #教育心理學 #教甄筆記",
+      "source": "edu-study-cards"
+    },
+    {
+      "id": "social-poster-002",
+      "code": "IG-02",
+      "title": "測驗評量 30 秒速查卡：常模 vs. 標準（1:1）",
+      "subtitle": "呼應 115 年國小教檢 Q4 之 2160×2160 IG 社群收藏卡",
+      "subject": "measurement",
+      "kind": "social-poster",
+      "summary": "結合 AI 手繪零文字插圖與手寫字體排版，專為 IG 貼文設計的測驗評量速查圖卡，內附一鍵複製貼文文案。",
+      "htmlFile": "",
+      "pngFile": "cards/png/social-poster-002-measurement.png",
+      "topicIds": ["topic-measurement-core"],
+      "socialCaption": "【國小教甄 30 秒速查｜測驗與評量】常模參照（NRT）vs. 標準參照（CRT）老是搞混？記住一句口訣：「比排名找常模、比精熟找標準！」📌 115 年國小教檢第 4 題直接考出來：看到「依事先訂定標準檢視習得、非學生間比較」，秒選標準參照評量！快收藏考前複習 ✨ #國小教甄 #教師檢定 #測驗與評量 #教甄筆記",
+      "source": "teacher-exam-learning-hub（第四階段新製）"
+    }
+  ],
+  "coverImage": "cards/png/series-cover-16x9.png"
+}

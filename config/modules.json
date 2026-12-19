@@ -1,0 +1,58 @@
+[
+  {
+    "id": "home",
+    "name": "學習總覽",
+    "icon": "🏠",
+    "type": "internal",
+    "status": "active",
+    "description": "六大教甄考科進度儀表板、Demo 影片與快速入口。"
+  },
+  {
+    "id": "topics",
+    "name": "主題樞紐",
+    "icon": "🔗",
+    "type": "internal",
+    "status": "active",
+    "description": "依知識主題一次串聯跨科筆記、考點手帳、學習圖卡與官方試題。"
+  },
+  {
+    "id": "wiki",
+    "name": "教甄知識庫",
+    "icon": "📚",
+    "type": "internal",
+    "status": "active",
+    "description": "完整收錄六大考科 122 篇筆記，支援全文搜尋、KaTeX 公式、收藏與已讀追蹤。"
+  },
+  {
+    "id": "slides",
+    "name": "教學簡報廳",
+    "icon": "🎞️",
+    "type": "internal",
+    "status": "active",
+    "description": "4 份統一 16:9 日系清新教學簡報（零捲軸、SVG 圖解、KaTeX 公式與 115 教檢互動揭曉）。"
+  },
+  {
+    "id": "cards",
+    "name": "圖卡與社群牆",
+    "icon": "🎨",
+    "type": "internal",
+    "status": "active",
+    "description": "單頁可列印 A4 講義、300 DPI 手繪視覺圖卡與 IG 1:1 速查素材。"
+  },
+  {
+    "id": "quiz",
+    "name": "官方真題庫",
+    "icon": "✍️",
+    "type": "internal",
+    "status": "active",
+    "description": "100% 收錄 115 學年度官方歷屆考題共 148 題（國小教檢＋新北、臺北、桃園、高雄、中區聯盟教甄，無自編題），支援考區篩選、隨機 10 題模擬測驗與錯題回讀筆記。"
+  },
+  {
+    "id": "games",
+    "name": "互動遊戲館",
+    "icon": "🎮",
+    "type": "external_hub",
+    "status": "active",
+    "description": "整合 Padlet Arcade《教甄冒險島：企鵝教師養成記》RPG 遊戲，並與站內六大考科簡報與主題樞紐串聯。"
+  }
+]

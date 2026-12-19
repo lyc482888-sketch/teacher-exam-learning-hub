@@ -1,0 +1,33 @@
+{
+  "title": "AI 教甄智慧學習平台",
+  "enTitle": "Primary Teacher Exam Learning Hub",
+  "subtitle": "國小教師甄試教育專業科目｜模組化自主學習中心",
+  "description": "整合六大教甄考科 122 篇筆記、4 份 16:9 日系教學簡報、5 組學習圖卡與 148 題 115 學年度官方歷屆真題（教檢＋五區教甄，零自編題），以「知識主題」為核心串聯分散的學習資源。",
+  "stageLabel": "第四階段：Padlet Arcade 遊戲整合、跨科圖卡與 115 官方真題庫（Stage 4）",
+  "author": "教師專業發展研究所研究生",
+  "repoUrl": "https://github.com/lyc482888-sketch/teacher-exam-learning-hub",
+  "youtubeDemo": {
+    "status": "placeholder",
+    "title": "三分鐘專案介紹與平台 Demo 影片",
+    "note": "影片將於第六階段錄製上傳 YouTube 後，直接於 config/site.json 填入影片連結與嵌入 ID，即可於首頁即時播放。",
+    "url": "",
+    "embedId": ""
+  },
+  "sourceRepos": [
+    {
+      "name": "teacher-exam-wiki",
+      "label": "教育心理學 LLM Wiki",
+      "url": "https://github.com/lyc482888-sketch/teacher-exam-wiki"
+    },
+    {
+      "name": "primary-teacher-exam-wiki",
+      "label": "國小教甄五大考科 Wiki 與手帳簡報",
+      "url": "https://github.com/lyc482888-sketch/primary-teacher-exam-wiki"
+    },
+    {
+      "name": "edu-study-cards",
+      "label": "統一風格單張教學圖卡專案",
+      "url": "https://github.com/lyc482888-sketch/edu-study-cards"
+    }
+  ]
+}

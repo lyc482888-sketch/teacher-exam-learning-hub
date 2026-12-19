@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>003｜精熟目標 vs. 表現目標 — 單張教學圖卡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      /* 風格 A：清新教育講義風 Design Tokens */
+      --bg-desk: #ede9e0;
+      --bg-paper: #fdfbf7;
+      --bg-card: #ffffff;
+      --border-soft: #e4ddd0;
+      --border-subtle: #efeae0;
+
+      --ink-primary: #2a312d;
+      --ink-secondary: #58635c;
+      --ink-muted: #7f8a83;
+
+      /* 主色 A：鼠尾草綠（精熟目標 × 內在動機） */
+      --sage-deep: #366252;
+      --sage-mid: #4e806e;
+      --sage-tint: #eef5f1;
+      --sage-badge: #dfede6;
+      --sage-border: #bdd6c9;
+
+      /* 主色 B：暖橘陶土（表現目標 × 外在動機） */
+      --warm-deep: #bc5a2c;
+      --warm-mid: #d67647;
+      --warm-tint: #fdf2ec;
+      --warm-badge: #fae3d5;
+      --warm-border: #efc4ac;
+
+      /* 強調色：暖蜂蜜 */
+      --honey-deep: #785517;
+      --honey-accent: #d4a03e;
+      --honey-tint: #faf3e1;
+      --honey-border: #e9d6a9;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-desk);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      padding: 20px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部工具列（列印隱藏） */
+    .toolbar {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .toolbar-meta { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .toolbar-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-mid), var(--warm-mid));
+      display: inline-block;
+    }
+    .toolbar-actions { display: flex; gap: 6px; }
+
+    .btn {
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border-soft); background: var(--bg-paper);
+      color: var(--ink-primary); cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--sage-mid); color: var(--sage-deep); background: var(--sage-tint); }
+    .btn-primary { background: var(--sage-deep); border-color: var(--sage-deep); color: #ffffff; }
+    .btn-primary:hover { background: #2b5043; color: #ffffff; }
+
+    /* A4 單頁主卡 */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border-radius: 10px;
+      border: 1px solid #e6dfd3;
+      box-shadow: 0 12px 32px rgba(42, 49, 45, 0.09);
+      padding: 11mm 12.5mm 9.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .a4-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--sage-deep) 0 50%, var(--warm-deep) 50% 100%);
+    }
+
+    /* 標頭 */
+    .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .cat-pill {
+      font-size: 11px; font-weight: 700; color: var(--sage-deep);
+      background: var(--sage-badge); padding: 2px 10px; border-radius: 999px;
+    }
+    .card-id {
+      font-size: 11px; font-weight: 700; color: var(--ink-muted);
+      background: #f2ede3; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.06em;
+    }
+    .title-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+    }
+    h1 { font-family: "Noto Serif TC", serif; font-size: 25px; font-weight: 900; line-height: 1.2; }
+    .c-sage { color: var(--sage-deep); }
+    .c-warm { color: var(--warm-deep); }
+    .c-vs { font-family: "Noto Sans TC", sans-serif; font-size: 15px; font-weight: 700; color: var(--ink-muted); margin: 0 4px; }
+    .subtitle { font-size: 12px; color: var(--ink-secondary); font-weight: 500; }
+
+    .tldr {
+      background: var(--honey-tint);
+      border: 1px solid var(--honey-border);
+      border-left: 4px solid var(--honey-accent);
+      border-radius: var(--radius-md);
+      padding: 7px 11px;
+      font-size: 12.4px;
+    }
+    .tldr-badge {
+      font-size: 10.5px; font-weight: 800; color: var(--honey-deep);
+      background: #f2e2bb; padding: 1px 6px; border-radius: 4px; margin-right: 6px;
+    }
+
+    /* 區塊標題 */
+    .sec-head { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+    .sec-num {
+      width: 19px; height: 19px; border-radius: 5px;
+      background: var(--ink-primary); color: var(--bg-paper);
+      font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: 14px; font-weight: 800; }
+    .sec-note { margin-left: auto; font-size: 10.8px; color: var(--ink-muted); font-weight: 600; }
+
+    /* 區塊 1：雙欄機制與 SVG 迴路圖 */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .theory-box {
+      background: var(--bg-card); border-radius: var(--radius-lg);
+      padding: 10px 11px; border: 1.5px solid var(--border-soft);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .theory-box.sage { border-color: var(--sage-border); background: linear-gradient(180deg, var(--sage-tint) 0%, #ffffff 28%); }
+    .theory-box.warm { border-color: var(--warm-border); background: linear-gradient(180deg, var(--warm-tint) 0%, #ffffff 28%); }
+    .theory-top { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px dashed var(--border-soft); padding-bottom: 4px; }
+    .theory-box.sage .theory-top { border-bottom-color: var(--sage-border); }
+    .theory-box.warm .theory-top { border-bottom-color: var(--warm-border); }
+    .theory-title { font-size: 14.5px; font-weight: 800; }
+    .theory-en { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+    .meta-p { font-size: 11.3px; color: var(--ink-secondary); line-height: 1.44; }
+    .meta-p strong { color: var(--ink-primary); }
+
+    .diagram-panel { margin-top: auto; border-radius: var(--radius-md); padding: 7px 9px; }
+    .sage .diagram-panel { background: var(--sage-tint); border: 1px solid var(--sage-border); }
+    .warm .diagram-panel { background: var(--warm-tint); border: 1px solid var(--warm-border); }
+    .diagram-caption { font-size: 10.5px; font-weight: 800; margin-bottom: 5px; letter-spacing: 0.03em; }
+    .sage .diagram-caption { color: var(--sage-deep); }
+    .warm .diagram-caption { color: var(--warm-deep); }
+    .mech-svg { width: 100%; height: auto; display: block; }
+
+    /* 區塊 2：核心比較表 */
+    .table-wrap { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); overflow: hidden; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 11.5px; line-height: 1.4; }
+    table.cmp th { padding: 6px 9px; text-align: left; font-weight: 800; border-bottom: 1.5px solid var(--border-soft); }
+    table.cmp th:nth-child(1) { width: 18%; background: #f4f0e6; color: var(--ink-secondary); }
+    table.cmp th:nth-child(2) { width: 41%; background: var(--sage-badge); color: var(--sage-deep); }
+    table.cmp th:nth-child(3) { width: 41%; background: var(--warm-badge); color: var(--warm-deep); }
+    table.cmp td { padding: 5.2px 9px; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+    table.cmp tr:last-child td { border-bottom: none; }
+    table.cmp td:nth-child(1) { font-weight: 700; background: #fbf9f4; border-right: 1px solid var(--border-subtle); }
+    table.cmp td:nth-child(2) { border-right: 1px solid var(--border-subtle); }
+
+    /* 區塊 3：五大核心名詞 */
+    .five-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .phen-card {
+      background: #ffffff; border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--sage-mid); border-radius: var(--radius-md); padding: 6px 7px;
+    }
+    .phen-card:nth-child(even) { border-top-color: var(--warm-mid); }
+    .phen-card h3 { font-size: 11.5px; font-weight: 800; }
+    .phen-card .en { font-size: 9.2px; color: var(--ink-muted); font-weight: 600; margin-bottom: 2px; }
+    .phen-card p { font-size: 10.4px; color: var(--ink-secondary); line-height: 1.38; }
+
+    /* 區塊 4：考場判別口訣 */
+    .mnemonic { background: #fffdf7; border: 1.5px solid var(--honey-border); border-radius: var(--radius-lg); padding: 8px 11px; }
+    .mn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 11.5px; }
+    .mn-item { display: flex; gap: 7px; align-items: flex-start; }
+    .mn-pill { flex-shrink: 0; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-top: 1px; }
+    .mn-pill.sage { background: var(--sage-badge); color: var(--sage-deep); }
+    .mn-pill.warm { background: var(--warm-badge); color: var(--warm-deep); }
+
+    .card-footer {
+      margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border-soft);
+      display: flex; justify-content: space-between; font-size: 10.2px; color: var(--ink-muted);
+    }
+
+    /* 下方可收合補充區域 */
+    .supplement { width: 210mm; max-width: 100%; margin: 20px auto 0; display: flex; flex-direction: column; gap: 10px; }
+    .supp-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+    .supp-head h2 { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .supp-pill {
+      font-size: 11px; font-weight: 800; color: var(--honey-deep);
+      background: var(--honey-tint); border: 1px solid var(--honey-border);
+      padding: 2px 9px; border-radius: 999px;
+    }
+
+    details.supp-box { background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); overflow: hidden; }
+    details.supp-box summary {
+      list-style: none; cursor: pointer; padding: 11px 15px; font-size: 13.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    details.supp-box summary::-webkit-details-marker { display: none; }
+    details.supp-box summary:hover { background: #f6f2e8; }
+    .sum-left { display: flex; align-items: center; gap: 8px; }
+    .tag-s { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+    .tag-s.sage { background: var(--sage-badge); color: var(--sage-deep); }
+    .tag-s.warm { background: var(--warm-badge); color: var(--warm-deep); }
+    .tag-s.honey { background: var(--honey-tint); color: var(--honey-deep); }
+    .chev { font-size: 11px; color: var(--ink-muted); transition: transform 0.2s; }
+    details.supp-box[open] .chev { transform: rotate(180deg); }
+    .supp-body { padding: 10px 15px 15px; border-top: 1px dashed var(--border-soft); font-size: 12.4px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* 補充 A：2x2 矩陣 */
+    .mat-table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 12.1px; }
+    .mat-table th, .mat-table td { border: 1px solid var(--border-soft); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .mat-table thead th { background: #f4f0e6; font-weight: 800; }
+    .mat-table tbody th { width: 20%; background: #fbf9f4; font-weight: 800; }
+    .badge-ideal { display: inline-block; font-size: 10px; font-weight: 800; background: var(--sage-badge); color: var(--sage-deep); padding: 1px 6px; border-radius: 4px; margin-left: 5px; }
+    .badge-risk { display: inline-block; font-size: 10px; font-weight: 800; background: var(--warm-badge); color: var(--warm-deep); padding: 1px 6px; border-radius: 4px; margin-left: 5px; }
+
+    .trap-bar {
+      background: var(--honey-tint); border: 1px solid var(--honey-border);
+      border-left: 4px solid var(--warm-deep); border-radius: 6px; padding: 8px 11px; font-size: 12.1px;
+    }
+
+    /* 補充 B：SDT 三大需求與內化光譜 */
+    .sdt-needs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .need-card {
+      background: #ffffff; border: 1px solid var(--sage-border);
+      border-top: 3px solid var(--sage-mid); border-radius: var(--radius-md); padding: 8px 10px;
+    }
+    .need-card strong { display: block; font-size: 12.6px; color: var(--sage-deep); margin-bottom: 2px; }
+    .need-card p { font-size: 11.4px; color: var(--ink-secondary); line-height: 1.4; }
+    .spectrum-box {
+      background: #ffffff; border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md); padding: 10px 12px;
+    }
+
+    /* 補充 C：TARGET 3x2 卡片網格 */
+    .target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .target-card {
+      background: #ffffff; border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md); padding: 8px 10px; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .t-letter {
+      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+      background: var(--sage-deep); color: #ffffff; font-size: 14px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .target-card:nth-child(even) .t-letter { background: var(--warm-deep); }
+    .target-card strong { display: block; font-size: 12.2px; color: var(--ink-primary); margin-bottom: 2px; }
+    .target-card p { font-size: 11.2px; color: var(--ink-secondary); line-height: 1.4; }
+
+    @media screen and (max-width: 820px) {
+      .a4-sheet { width: 100%; min-height: auto; padding: 16px 14px; }
+      .two-col, .mn-grid, .sdt-needs, .target-grid { grid-template-columns: 1fr; }
+      .five-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .no-print { display: none !important; }
+      .a4-sheet {
+        width: 210mm; height: 297mm; margin: 0; border: none; border-radius: 0; box-shadow: none;
+        break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .supplement { width: 210mm; margin: 0; padding: 11mm 12.5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      details.supp-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-meta">
+      <span class="toolbar-dot"></span>
+      <span>單張教學圖卡 #003 · 清新教育講義風</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="toggleSupp">展開全部補充</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">列印／存成 PDF</button>
+    </div>
+  </div>
+
+  <main class="a4-sheet">
+    <header>
+      <div class="header-top">
+        <span class="cat-pill">教育心理學／學習動機</span>
+        <span class="card-id">CARD #003</span>
+      </div>
+      <div class="title-row">
+        <h1><span class="c-sage">精熟目標</span><span class="c-vs">vs.</span><span class="c-warm">表現目標</span></h1>
+        <span class="subtitle">教甄必考：成就目標理論與內在／外在動機整合比較</span>
+      </div>
+      <div class="tldr">
+        <span class="tldr-badge">一句話秒懂</span>
+        <strong class="c-sage">精熟目標</strong>是「跟自己比」，為真正學會與進步而努力（貼近<strong>內在動機</strong>）；
+        <strong class="c-warm">表現目標</strong>是「跟別人比」，為證明能力或避免丟臉而戰（偏向<strong>外在動機</strong>）。
+      </div>
+    </header>
+
+    <!-- 區塊 1：雙欄動機迴路圖 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <h2>兩大動機機制與迴路圖解</h2>
+        <span class="sec-note">成長心態正向循環 vs. 定型心態焦慮迴路</span>
+      </div>
+      <div class="two-col">
+        <!-- 左：精熟目標 -->
+        <article class="theory-box sage">
+          <div class="theory-top">
+            <span class="theory-title c-sage">精熟目標 × 內在動機</span>
+            <span class="theory-en">Mastery Goal</span>
+          </div>
+          <p class="meta-p"><strong>別稱與學者：</strong>學習目標、作業涉入；德威克（Dweck）、艾姆斯（Ames）</p>
+          <p class="meta-p">相信<strong>能力可塑（成長心態）</strong>，由好奇與勝任感驅動，將錯誤視為進步線索。</p>
+          <div class="diagram-panel">
+            <div class="diagram-caption">精熟導向正向學習迴路</div>
+            <svg class="mech-svg" viewBox="0 0 330 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="精熟目標正向學習迴路圖">
+              <defs>
+                <marker id="arrSG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#366252"/>
+                </marker>
+              </defs>
+              <rect x="4" y="10" width="74" height="38" rx="7" fill="#ffffff" stroke="#bdd6c9" stroke-width="1.5"/>
+              <text x="41" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#366252">成長心態</text>
+              <text x="41" y="41" text-anchor="middle" font-size="9" fill="#58635c">能力可塑論</text>
+
+              <rect x="92" y="10" width="74" height="38" rx="7" fill="#dfede6" stroke="#4e806e" stroke-width="1.5"/>
+              <text x="129" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#366252">精熟目標</text>
+              <text x="129" y="41" text-anchor="middle" font-size="9" fill="#2a312d">跟自己比較</text>
+
+              <rect x="180" y="10" width="70" height="38" rx="7" fill="#ffffff" stroke="#bdd6c9" stroke-width="1.5"/>
+              <text x="215" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#366252">調整策略</text>
+              <text x="215" y="41" text-anchor="middle" font-size="9" fill="#58635c">遇挫願挑戰</text>
+
+              <rect x="262" y="10" width="64" height="38" rx="7" fill="#366252"/>
+              <text x="294" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">深層進步</text>
+              <text x="294" y="41" text-anchor="middle" font-size="9" fill="#dfede6">勝任感 ↑</text>
+
+              <line x1="79" y1="29" x2="90" y2="29" stroke="#366252" stroke-width="1.6" marker-end="url(#arrSG)"/>
+              <line x1="167" y1="29" x2="178" y2="29" stroke="#366252" stroke-width="1.6" marker-end="url(#arrSG)"/>
+              <line x1="251" y1="29" x2="260" y2="29" stroke="#366252" stroke-width="1.6" marker-end="url(#arrSG)"/>
+
+              <path d="M 294 50 C 294 76, 129 76, 129 51" fill="none" stroke="#4e806e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrSG)"/>
+              <text x="212" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#366252">正向回饋：強化內在動機與深層理解</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 右：表現目標 -->
+        <article class="theory-box warm">
+          <div class="theory-top">
+            <span class="theory-title c-warm">表現目標 × 外在動機</span>
+            <span class="theory-en">Performance Goal</span>
+          </div>
+          <p class="meta-p"><strong>別稱與學者：</strong>成績目標、自我涉入；艾略特（Elliot）再分趨向／逃避</p>
+          <p class="meta-p">傾向<strong>能力固定（定型心態）</strong>，重視分數與他人眼光，失敗易引發威脅或逃避。</p>
+          <div class="diagram-panel">
+            <div class="diagram-caption">表現導向風險迴路（尤以逃避傾向最明顯）</div>
+            <svg class="mech-svg" viewBox="0 0 330 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="表現目標風險迴路圖">
+              <defs>
+                <marker id="arrWM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#bc5a2c"/>
+                </marker>
+              </defs>
+              <rect x="4" y="10" width="74" height="38" rx="7" fill="#ffffff" stroke="#efc4ac" stroke-width="1.5"/>
+              <text x="41" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#bc5a2c">定型心態</text>
+              <text x="41" y="41" text-anchor="middle" font-size="9" fill="#58635c">能力實體論</text>
+
+              <rect x="92" y="10" width="74" height="38" rx="7" fill="#fae3d5" stroke="#d67647" stroke-width="1.5"/>
+              <text x="129" y="27" text-anchor="middle" font-size="10.8" font-weight="800" fill="#bc5a2c">表現目標</text>
+              <text x="129" y="41" text-anchor="middle" font-size="9" fill="#2a312d">跟別人排名</text>
+
+              <rect x="180" y="10" width="70" height="38" rx="7" fill="#ffffff" stroke="#efc4ac" stroke-width="1.5"/>
+              <text x="215" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#bc5a2c">怕輸設限</text>
+              <text x="215" y="41" text-anchor="middle" font-size="9" fill="#58635c">避挑戰護尊</text>
+
+              <rect x="262" y="10" width="64" height="38" rx="7" fill="#bc5a2c"/>
+              <text x="294" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">淺層逃避</text>
+              <text x="294" y="41" text-anchor="middle" font-size="9" fill="#fae3d5">焦慮感 ↑</text>
+
+              <line x1="79" y1="29" x2="90" y2="29" stroke="#bc5a2c" stroke-width="1.6" marker-end="url(#arrWM)"/>
+              <line x1="167" y1="29" x2="178" y2="29" stroke="#bc5a2c" stroke-width="1.6" marker-end="url(#arrWM)"/>
+              <line x1="251" y1="29" x2="260" y2="29" stroke="#bc5a2c" stroke-width="1.6" marker-end="url(#arrWM)"/>
+
+              <path d="M 294 50 C 294 76, 129 76, 129 51" fill="none" stroke="#d67647" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrWM)"/>
+              <text x="212" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#bc5a2c">風險回饋：依賴外在獎賞、遇難易退縮</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 區塊 2：核心比較表 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <h2>核心比較表</h2>
+        <span class="sec-note">教甄選擇題 7 大必考維度</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>比較向度</th>
+              <th>精熟目標（Mastery Goal）</th>
+              <th>表現目標（Performance Goal）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>成功定義</td>
+              <td>自我進步、真正理解與精進能力</td>
+              <td>勝過他人、名列前茅、獲得好分數</td>
+            </tr>
+            <tr>
+              <td>評估標準</td>
+              <td><strong class="c-sage">自我參照</strong>（跟昨天的自己比）</td>
+              <td><strong class="c-warm">常模參照</strong>（跟同儕排名比）</td>
+            </tr>
+            <tr>
+              <td>對應能力觀</td>
+              <td><strong>成長心態／能力可塑論</strong>（努力可變強）</td>
+              <td><strong>定型心態／能力實體論</strong>（聰明才智固定）</td>
+            </tr>
+            <tr>
+              <td>主要動機</td>
+              <td><strong class="c-sage">內在動機</strong>為主（興趣、好奇、勝任感）</td>
+              <td><strong class="c-warm">外在動機</strong>為主（獎賞、分數、他人評價）</td>
+            </tr>
+            <tr>
+              <td>面對失敗</td>
+              <td>視為回饋與線索，<strong>檢討策略並持續努力</strong></td>
+              <td>視為無能證明，易焦慮、放棄或<strong>自我設限</strong></td>
+            </tr>
+            <tr>
+              <td>學習策略</td>
+              <td>深層策略（精緻化、統整、主動求助）</td>
+              <td>淺層策略（機械背誦、只挑簡單有把握的題）</td>
+            </tr>
+            <tr>
+              <td>教學引導</td>
+              <td>稱讚<strong>努力與策略</strong>、私下回饋、允許犯錯重來</td>
+              <td>避免公開排名比較、減少過度外在物質利誘</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 區塊 3：五大核心名詞速記 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <h2>五大必考核心名詞速記</h2>
+        <span class="sec-note">動機理論高頻名詞</span>
+      </div>
+      <div class="five-grid">
+        <div class="phen-card">
+          <h3>內在動機</h3>
+          <div class="en">Intrinsic Motivation</div>
+          <p>出於興趣、好奇與活動本身樂趣而投入學習。</p>
+        </div>
+        <div class="phen-card">
+          <h3>外在動機</h3>
+          <div class="en">Extrinsic Motivation</div>
+          <p>為追求分數、獎賞或避免責罰等外在結果行動。</p>
+        </div>
+        <div class="phen-card">
+          <h3>過度合理化</h3>
+          <div class="en">Overjustification</div>
+          <p>對原本喜歡的事給外在獎賞，反<strong>削弱內在動機</strong>。</p>
+        </div>
+        <div class="phen-card">
+          <h3>自我設限</h3>
+          <div class="en">Self-handicapping</div>
+          <p>刻意製造藉口（如不念書）保護自尊、迴避失敗。</p>
+        </div>
+        <div class="phen-card">
+          <h3>TARGET 原則</h3>
+          <div class="en">Ames (1992)</div>
+          <p>從作業、權威、認可、分組、評量、時間造精熟班。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 4：考場判別口訣 -->
+    <section class="mnemonic">
+      <div class="sec-head" style="margin-bottom: 5px;">
+        <span class="sec-num">4</span>
+        <h2>考場一秒判別口訣</h2>
+        <span class="sec-note">題幹關鍵字速查</span>
+      </div>
+      <div class="mn-grid">
+        <div class="mn-item">
+          <span class="mn-pill sage">選精熟目標</span>
+          <span>看到「<strong>跟自己比、能力可塑、稱讚努力策略、犯錯是學習機會、內在興趣</strong>」。</span>
+        </div>
+        <div class="mn-item">
+          <span class="mn-pill warm">選表現目標</span>
+          <span>看到「<strong>跟別人比、證明聰明、怕丟臉、挑簡單任務、公開排名、自我設限</strong>」。</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="card-footer">
+      <span>單張教學圖卡 #003 · 精熟目標 vs. 表現目標</span>
+      <span>進階考點（2×2 矩陣、SDT 動機光譜、TARGET 六策略）見下方補充區域</span>
+    </footer>
+  </main>
+
+  <!-- 下方可收合補充區域 -->
+  <section class="supplement" aria-label="補充區域">
+    <div class="supp-head">
+      <h2><span class="supp-pill">補充區域</span> 進階考點與說明圖表</h2>
+    </div>
+
+    <!-- 補充 A：艾略特 2x2 成就目標矩陣 -->
+    <details class="supp-box">
+      <summary>
+        <span class="sum-left"><span class="tag-s sage">補充 A</span> 艾略特（Elliot）2×2 成就目標矩陣（趨向 vs. 逃避）</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="supp-body">
+        <table class="mat-table">
+          <thead>
+            <tr>
+              <th>目標定義 ＼ 效價方向</th>
+              <th>趨向（Approach：追求成功）</th>
+              <th>逃避（Avoidance：害怕失敗）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>精熟（Mastery）<br />自我／任務標準</th>
+              <td>
+                <strong class="c-sage">精熟趨向</strong><span class="badge-ideal">最理想</span><br />
+                渴望徹底學會、追求自我精進與理解深度。
+              </td>
+              <td>
+                <strong>精熟逃避</strong><br />
+                害怕沒完全學會、擔心忘記既有知識（常見於完美主義者）。
+              </td>
+            </tr>
+            <tr>
+              <th>表現（Performance）<br />常模／他人標準</th>
+              <td>
+                <strong>表現趨向</strong><br />
+                想贏過別人、拿第一名（短期成績可能不錯，但易感壓力）。
+              </td>
+              <td>
+                <strong class="c-warm">表現逃避</strong><span class="badge-risk">最有害</span><br />
+                害怕顯得比別人笨、怕丟臉，最常引發焦慮與自我設限。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="trap-bar">
+          <strong>教甄易錯提醒：表現目標並非全為負面！</strong>「表現趨向」有時仍可促進學業表現，真正對學習動機與心理傷害最大的是<strong>「表現逃避」</strong>。
+        </div>
+      </div>
+    </details>
+
+    <!-- 補充 B：自我決定論 SDT 三大需求與動機光譜 -->
+    <details class="supp-box">
+      <summary>
+        <span class="sum-left"><span class="tag-s warm">補充 B</span> 自我決定論（SDT，Deci &amp; Ryan）：三大基本需求與動機內化光譜</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="supp-body">
+        <div class="sdt-needs">
+          <div class="need-card">
+            <strong>1. 自主感（Autonomy）</strong>
+            <p>感覺學習目標與方式是自己能選擇、能做主的，而非完全受人控制。</p>
+          </div>
+          <div class="need-card">
+            <strong>2. 勝任感（Competence）</strong>
+            <p>任務具適度挑戰性，並透過回饋感受到自己「有能力完成且在進步」。</p>
+          </div>
+          <div class="need-card">
+            <strong>3. 歸屬感（Relatedness）</strong>
+            <p>在教室裡感受到老師的關懷與同儕的接納、安全連結。</p>
+          </div>
+        </div>
+        <div class="spectrum-box">
+          <svg viewBox="0 0 680 112" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自我決定論外在動機內化連續體光譜圖">
+            <defs>
+              <linearGradient id="sdtGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c9beb0"/>
+                <stop offset="28%" stop-color="#d67647"/>
+                <stop offset="68%" stop-color="#d4a03e"/>
+                <stop offset="100%" stop-color="#366252"/>
+              </linearGradient>
+              <marker id="arrSpec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#366252"/>
+              </marker>
+            </defs>
+            <text x="8" y="14" font-size="11" font-weight="800" fill="#58635c">他律控制（外在推動）</text>
+            <text x="672" y="14" text-anchor="end" font-size="11" font-weight="800" fill="#366252">高度自主（自我決定）→</text>
+            <rect x="8" y="22" width="664" height="7" rx="3.5" fill="url(#sdtGrad)"/>
+
+            <!-- 6 個光譜節點 -->
+            <rect x="8" y="38" width="98" height="44" rx="7" fill="#f4f0e6" stroke="#d5cab8"/>
+            <text x="57" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#58635c">無動機</text>
+            <text x="57" y="73" text-anchor="middle" font-size="9.5" fill="#7f8a83">缺乏意願</text>
+
+            <rect x="121" y="38" width="98" height="44" rx="7" fill="#fdf2ec" stroke="#efc4ac"/>
+            <text x="170" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#bc5a2c">外在調節</text>
+            <text x="170" y="73" text-anchor="middle" font-size="9.5" fill="#58635c">為獎賞避罰</text>
+
+            <rect x="234" y="38" width="98" height="44" rx="7" fill="#fdf2ec" stroke="#efc4ac"/>
+            <text x="283" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#bc5a2c">內射調節</text>
+            <text x="283" y="73" text-anchor="middle" font-size="9.5" fill="#58635c">怕內疚丟臉</text>
+
+            <rect x="347" y="38" width="98" height="44" rx="7" fill="#faf3e1" stroke="#e9d6a9"/>
+            <text x="396" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#785517">認同調節</text>
+            <text x="396" y="73" text-anchor="middle" font-size="9.5" fill="#58635c">覺得有價值</text>
+
+            <rect x="460" y="38" width="98" height="44" rx="7" fill="#eef5f1" stroke="#bdd6c9"/>
+            <text x="509" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#366252">整合調節</text>
+            <text x="509" y="73" text-anchor="middle" font-size="9.5" fill="#58635c">符合自我理念</text>
+
+            <rect x="573" y="38" width="99" height="44" rx="7" fill="#366252"/>
+            <text x="622" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">內在動機</text>
+            <text x="622" y="73" text-anchor="middle" font-size="9.5" fill="#dfede6">純粹享受興趣</text>
+
+            <!-- 下方外在動機括號 -->
+            <path d="M 125 90 L 125 98 L 554 98 L 554 90" fill="none" stroke="#bc5a2c" stroke-width="1.3"/>
+            <text x="340" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="#bc5a2c">外在動機的「內化」歷程（自主程度由左至右遞增）</text>
+          </svg>
+        </div>
+      </div>
+    </details>
+
+    <!-- 補充 C：TARGET 六策略 -->
+    <details class="supp-box">
+      <summary>
+        <span class="sum-left"><span class="tag-s honey">補充 C</span> Ames「TARGET」營造精熟課室六策略（口試與教案必背）</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="supp-body">
+        <div class="target-grid">
+          <div class="target-card">
+            <span class="t-letter">T</span>
+            <div><strong>Task（作業設計）</strong><p>多樣化、適度挑戰且貼近生活情境的任務。</p></div>
+          </div>
+          <div class="target-card">
+            <span class="t-letter">A</span>
+            <div><strong>Authority（權威自主）</strong><p>給予學生選擇權與參與課堂決策的機會。</p></div>
+          </div>
+          <div class="target-card">
+            <span class="t-letter">R</span>
+            <div><strong>Recognition（認可回饋）</strong><p>私下肯定個人進步與努力，非只表揚前幾名。</p></div>
+          </div>
+          <div class="target-card">
+            <span class="t-letter">G</span>
+            <div><strong>Grouping（分組合作）</strong><p>採異質合作分組，降低惡性同儕競爭。</p></div>
+          </div>
+          <div class="target-card">
+            <span class="t-letter">E</span>
+            <div><strong>Evaluation（評量方式）</strong><p>重視形成性評量與進步幅度，允許訂正重來。</p></div>
+          </div>
+          <div class="target-card">
+            <span class="t-letter">T</span>
+            <div><strong>Time（時間彈性）</strong><p>依學生個別步調提供彈性完成與練習時間。</p></div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      const btn = document.getElementById("toggleSupp");
+      const boxes = [...document.querySelectorAll("details.supp-box")];
+      if (btn && boxes.length) {
+        const sync = () => {
+          btn.textContent = boxes.every((b) => b.open) ? "收合全部補充" : "展開全部補充";
+        };
+        sync();
+        btn.addEventListener("click", () => {
+          const next = !boxes.every((b) => b.open);
+          boxes.forEach((b) => (b.open = next));
+          sync();
+        });
+        boxes.forEach((b) => b.addEventListener("toggle", sync));
+      }
+    });
+  </script>
+</body>
+</html>

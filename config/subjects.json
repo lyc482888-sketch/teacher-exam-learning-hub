@@ -1,0 +1,56 @@
+[
+  {
+    "id": "edu-psych",
+    "name": "教育心理學",
+    "shortName": "教心",
+    "icon": "🧠",
+    "accent": "#366252",
+    "tint": "#eef5f1",
+    "description": "認知發展、學習理論、動機歸因、記憶與智力等核心心理學概念。"
+  },
+  {
+    "id": "philosophy",
+    "name": "教育人物與哲學",
+    "shortName": "教哲與史",
+    "icon": "🏛️",
+    "accent": "#7c5838",
+    "tint": "#f7f1ea",
+    "description": "西洋與中國歷代教育哲人、四大哲學思潮、人性論與「之父」稱號辨析。"
+  },
+  {
+    "id": "sociology",
+    "name": "教育社會學",
+    "shortName": "教社",
+    "icon": "🎓",
+    "accent": "#355c7d",
+    "tint": "#edf3f8",
+    "description": "三大派典（和諧／衝突／解釋）、班級社會體系、文化再製與社會流動。"
+  },
+  {
+    "id": "counseling",
+    "name": "輔導原理與實務",
+    "shortName": "輔導",
+    "icon": "🌱",
+    "accent": "#3f7055",
+    "tint": "#ecf5ef",
+    "description": "十大諮商學派、青少年發展與依附、三級輔導體制與相關法規數字。"
+  },
+  {
+    "id": "administration",
+    "name": "教育行政與法規",
+    "shortName": "教行",
+    "icon": "⚖️",
+    "accent": "#475569",
+    "tint": "#f1f4f8",
+    "description": "行政理論演進、領導與激勵理論、組織文化、計畫評核（PERT）與行政法原則。"
+  },
+  {
+    "id": "measurement",
+    "name": "測驗與評量",
+    "shortName": "測評",
+    "icon": "📊",
+    "accent": "#bc5a2c",
+    "tint": "#fdf2ec",
+    "description": "信度效度與 SEM、常模與標準分數、Bloom 目標、多元評量與試題統計分析。"
+  }
+]

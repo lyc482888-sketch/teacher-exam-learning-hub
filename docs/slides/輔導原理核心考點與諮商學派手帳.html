@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="hub-native-theme" content="true" />
+  <title>輔導原理與實務｜16:9 日系清新教學簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #ede9e0; --paper: #fdfbf7; --dot: #dfd7c8; --card: #ffffff; --border: #e4ddd0;
+      --ink: #2a312d; --ink-2: #58635c; --ink-muted: #7f8a83;
+      --sage: #366252; --sage-mid: #4e806e; --sage-tint: #eef5f1; --sage-border: #bdd6c9;
+      --warm: #bc5a2c; --warm-mid: #d67647; --warm-tint: #fdf2ec; --warm-border: #efc4ac;
+      --honey: #785517; --honey-accent: #d4a03e; --honey-tint: #faf3e1; --honey-border: #e9d6a9;
+      --mark: #f7df8f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--desk); color: var(--ink); font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .viewer { width: 100vw; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 16px 56px; position: relative; }
+    .stage-wrap { width: 1280px; height: 720px; transform-origin: center center; flex-shrink: 0; }
+    .slide { display: none; width: 1280px; height: 720px; background: var(--paper); background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px); background-size: 26px 26px; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 18px 46px rgba(42, 49, 45, 0.12); position: relative; overflow: hidden; padding: 44px 58px 40px; flex-direction: column; }
+    .slide.active { display: flex; }
+    .slide::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--sage) 0 55%, var(--warm) 55% 100%); }
+    .s-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .s-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+    .chapter-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 999px; background: var(--sage-tint); color: var(--sage); border: 1px solid var(--sage-border); white-space: nowrap; flex-shrink: 0; }
+    .chapter-pill.warm { background: var(--warm-tint); color: var(--warm); border-color: var(--warm-border); }
+    .chapter-pill.honey { background: var(--honey-tint); color: var(--honey); border-color: var(--honey-border); }
+    .s-num { font-size: 14px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.1em; }
+    .s-title { font-family: "Noto Serif TC", serif; font-size: 35px; font-weight: 900; line-height: 1.25; color: var(--ink); }
+    .s-lead { font-size: 17.5px; color: var(--ink-2); margin-top: 5px; }
+    .mark { background: linear-gradient(transparent 58%, var(--mark) 58%); padding: 0 3px; font-weight: 700; color: var(--ink); }
+    .s-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 0; }
+    .s-foot { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .split-45-55 { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 26px; align-items: stretch; }
+    .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(42, 49, 45, 0.04); display: flex; flex-direction: column; gap: 8px; }
+    .card.sage { border-top: 5px solid var(--sage); }
+    .card.warm { border-top: 5px solid var(--warm); }
+    .card.honey { background: var(--honey-tint); border: 1.5px dashed var(--honey-border); }
+    .card.sage-soft { background: var(--sage-tint); border-color: var(--sage-border); }
+    .card.warm-soft { background: var(--warm-tint); border-color: var(--warm-border); }
+    .card-h { font-family: "Noto Serif TC", serif; font-size: 21px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .card-h.sage { color: var(--sage); }
+    .card-h.warm { color: var(--warm); }
+    .card-h.honey { color: var(--honey); }
+    .bul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: var(--ink-2); line-height: 1.55; }
+    .bul li { position: relative; padding-left: 20px; }
+    .bul li::before { content: "•"; position: absolute; left: 4px; font-weight: 900; color: var(--sage); }
+    .bul.warm li::before { color: var(--warm); }
+    .bul strong { color: var(--ink); }
+    .cover-wrap { flex: 1; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 38px; align-items: center; }
+    .cover-title { font-family: "Noto Serif TC", serif; font-size: 50px; font-weight: 900; line-height: 1.24; color: var(--ink); margin: 18px 0 16px; }
+    .cover-sub { font-size: 20px; color: var(--ink-2); line-height: 1.6; margin-bottom: 26px; }
+    .cover-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cover-tag { background: var(--card); border: 1.5px solid var(--border); padding: 9px 15px; border-radius: 12px; font-size: 15px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+    .quiz-reveal-btn { margin-top: auto; padding: 11px 18px; border-radius: 10px; border: 1.5px solid var(--sage); background: var(--sage); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .quiz-reveal-btn.warm { background: var(--warm); border-color: var(--warm); }
+    .answer-box { display: none; margin-top: 6px; padding: 13px 15px; border-radius: 12px; background: var(--honey-tint); border: 1.5px dashed var(--honey-border); font-size: 15px; line-height: 1.55; color: var(--ink); }
+    .answer-box.show { display: block; }
+    .dock { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(253, 251, 247, 0.95); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; box-shadow: 0 6px 20px rgba(42, 49, 45, 0.1); display: flex; align-items: center; gap: 12px; z-index: 50; }
+    .dock-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .dock-btn:hover:not(:disabled) { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .dock-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .dots { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; background: #d5cdc0; border: none; cursor: pointer; transition: all 0.2s ease; }
+    .dot.active { width: 24px; background: var(--sage); }
+    .dock-counter { font-size: 13px; font-weight: 700; color: var(--ink-2); min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="viewer">
+    <div class="stage-wrap" id="stageWrap">
+
+      <!-- SLIDE 01 -->
+      <section class="slide active" data-title="封面｜輔導原理與實務">
+        <div class="cover-wrap">
+          <div>
+            <span class="chapter-pill">🌱 國小教甄核心考科 · 視覺化教學簡報</span>
+            <h1 class="cover-title">輔導原理與實務<br>從諮商學派到校園防護網</h1>
+            <p class="cover-sub">
+              以 8 頁日系教學投影片，串聯<span class="mark">經典與後現代諮商學派</span>、<span class="mark">認知行為技術</span>與<span class="mark">學校三級輔導法規</span>，搭配 115 年國小教檢官方疑義釋復真題實戰。
+            </p>
+            <div class="cover-tags">
+              <span class="cover-tag">🪑 經典四大諮商學派</span>
+              <span class="cover-tag">💭 REBT 與行為改變</span>
+              <span class="cover-tag">✨ SFBT × 敘事治療</span>
+              <span class="cover-tag">🛡️ 三級輔導與法規數字</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center">
+            <svg viewBox="0 0 320 340" width="310" height="330" aria-hidden="true">
+              <rect x="24" y="20" width="272" height="300" rx="22" fill="#ffffff" stroke="#e4ddd0" stroke-width="2.5"/>
+              <rect x="24" y="20" width="272" height="10" rx="5" fill="#366252"/>
+              <rect x="170" y="20" width="126" height="10" rx="5" fill="#bc5a2c"/>
+              <!-- 對話氣泡與嫩芽圖示 -->
+              <rect x="54" y="72" width="118" height="72" rx="16" fill="#eef5f1" stroke="#366252" stroke-width="2.2"/>
+              <circle cx="92" cy="108" r="6" fill="#366252"/><circle cx="113" cy="108" r="6" fill="#4e806e"/><circle cx="134" cy="108" r="6" fill="#366252"/>
+              <rect x="148" y="114" width="118" height="68" rx="16" fill="#fdf2ec" stroke="#bc5a2c" stroke-width="2.2"/>
+              <path d="M 185 152 Q 207 132 229 152" fill="none" stroke="#bc5a2c" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="207" cy="136" r="5" fill="#d4a03e"/>
+              <!-- 底部法規數字徽章 -->
+              <rect x="46" y="204" width="228" height="44" rx="10" fill="#faf3e1" stroke="#e9d6a9" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="160" y="232" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="15.5" font-weight="800" fill="#785517">通報 24hr ｜ 調查 4日 ｜ 安置 72hr</text>
+              <text x="160" y="280" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="15" font-weight="700" fill="#58635c">AI 教甄智慧學習平台</text>
+              <text x="160" y="300" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#7f8a83">16:9 Teaching Presentation · 08 Slides</text>
+            </svg>
+          </div>
+        </div>
+        <div class="s-foot"><span>操作提示：鍵盤 ← → 或空白鍵翻頁 · 按 F 全螢幕放映</span><span>01 / 08</span></div>
+      </section>
+
+      <!-- SLIDE 02 -->
+      <section class="slide" data-title="校園情境導入與學習地圖">
+        <div class="s-head">
+          <div>
+            <div class="s-meta"><span class="chapter-pill">CHAPTER 01 · 教學導入</span><span class="s-num">SLIDE 02 / 08</span></div>
+            <h2 class="s-title">孩子上臺焦慮、拒學時，老師怎麼回應？</h2>
+            <p class="s-lead">從國小輔導現場的真實對話切入，看懂不同學派的「提問關鍵字」與三級分工。</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="split-45-55">
+            <div class="card honey" style="justify-content:center;padding:28px">
+              <div class="card-h honey">💬 導師室裡的輔導難題</div>
+              <p style="font-size:20px;line-height:1.7;color:var(--ink);font-weight:600;margin:8px 0">
+                「小茶只要快考數學就肚子痛、想請假；上臺報告時總是緊握拳頭、眼眶泛紅……」
+              </p>
+              <p style="font-size:16px;color:var(--ink-2);line-height:1.65">
+                教甄與教檢最常考<strong>「老師一句話 → 判斷對應學派」</strong>，以及<strong>「何時由導師初級輔導、何時轉介專輔與通報」</strong>。
+              </p>
+            </div>
+            <div class="card" style="justify-content:center">
+              <div class="card-h sage">🗺️ 本單元三步破題地圖</div>
+              <svg viewBox="0 0 560 320" width="100%" height="300" aria-label="輔導學習路徑">
+                <rect x="10" y="14" width="540" height="82" rx="14" fill="#eef5f1" stroke="#bdd6c9" stroke-width="2"/>
+                <rect x="26" y="34" width="44" height="44" rx="11" fill="#366252"/>
+                <text x="48" y="62" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">01</text>
+                <text x="88" y="48" fill="#2a312d" font-size="19.5" font-weight="800">經典四大與認知行為學派</text>
+                <text x="88" y="75" fill="#58635c" font-size="14.5">精神分析、阿德勒、個人中心、完形、REBT、Beck 與行為技術</text>
+                <path d="M 48 96 L 48 118" stroke="#7f8a83" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <rect x="10" y="118" width="540" height="82" rx="14" fill="#fdf2ec" stroke="#efc4ac" stroke-width="2"/>
+                <rect x="26" y="138" width="44" height="44" rx="11" fill="#bc5a2c"/>
+                <text x="48" y="166" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">02</text>
+                <text x="88" y="152" fill="#2a312d" font-size="19.5" font-weight="800">後現代短期輔導兩大支柱</text>
+                <text x="88" y="179" fill="#58635c" font-size="14.5">SFBT 焦點解決（奇蹟／例外／評量）vs. 敘事治療（問題外化）</text>
+                <path d="M 48 200 L 48 222" stroke="#7f8a83" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <rect x="10" y="222" width="540" height="82" rx="14" fill="#faf3e1" stroke="#e9d6a9" stroke-width="2"/>
+                <rect x="26" y="242" width="44" height="44" rx="11" fill="#d4a03e"/>
+                <text x="48" y="270" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">03</text>
+                <text x="88" y="256" fill="#2a312d" font-size="19.5" font-weight="800">學校三級輔導體制與法規黃金數字</text>
+                <text x="88" y="283" fill="#58635c" font-size="14.5">發展性／介入性／處遇性分工 ＋ 兒少保與少事法必考時限</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>輔導原理與實務 · 教學導入</span><span>02 / 08</span></div>
+      </section>
+
+      <!-- SLIDE 03 -->
+      <section class="slide" data-title="四大經典諮商學派速記">
+        <div class="s-head">
+          <div>
+            <div class="s-meta"><span class="chapter-pill">CHAPTER 02 · 經典學派</span><span class="s-num">SLIDE 03 / 08</span></div>
+            <h2 class="s-title">四大經典諮商學派：秒殺題眼對應</h2>
+            <p class="s-lead">考場看到關鍵詞直接鎖定學派——<span class="mark">潛意識找佛洛伊德、社會興趣找阿德勒、同理找羅傑斯、空椅當下找完形</span>。</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="grid-4">
+            <div class="card sage">
+              <div class="card-h sage">🧠 精神分析（Freud）</div>
+              <ul class="bul">
+                <li><strong>核心觀點</strong>：潛意識、本我／自我／超我、早期童年經驗與防衛機轉。</li>
+                <li><strong>代表技術</strong>：自由聯想、夢的解析、移情與反移情、抗拒分析。</li>
+              </ul>
+            </div>
+            <div class="card warm">
+              <div class="card-h warm">🌟 個體心理學（Adler）</div>
+              <ul class="bul warm">
+                <li><strong>核心觀點</strong>：自卑與超越、生活風格、出生序、<strong>社會興趣</strong>（心理健康指標）。</li>
+                <li><strong>代表技術</strong>：早期回憶、<strong>湯中吐口水法</strong>、彷彿（Acting as if）、鼓勵。</li>
+              </ul>
+            </div>
+            <div class="card sage">
+              <div class="card-h sage">💚 個人中心（Rogers）</div>
+              <ul class="bul">
+                <li><strong>核心觀點</strong>：人本正向成長潛能、自我概念與真實經驗一致。</li>
+                <li><strong>三大治療態度</strong>：<span class="mark">真誠一致、無條件正向關懷、同理心</span>（非指導、重關係）。</li>
+              </ul>
+            </div>
+            <div class="card warm">
+              <div class="card-h warm">🪑 完形治療（Perls）</div>
+              <ul class="bul warm">
+                <li><strong>核心觀點</strong>：強調<span class="mark">此時此刻（Here &amp; Now）</span>的身體情緒覺察、處理<strong>未竟事物</strong>。</li>
+                <li><strong>代表技術</strong>：<strong>空椅法</strong>、誇大演練、將「為什麼」改問「怎麼樣／當下感覺」。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>對應站內筆記：四大經典諮商學派理論精萃</span><span>03 / 08</span></div>
+      </section>
+
+      <!-- SLIDE 04 -->
+      <section class="slide" data-title="認知行為與現實治療核心">
+        <div class="s-head">
+          <div>
+            <div class="s-meta"><span class="chapter-pill warm">CHAPTER 02 · 認知行為</span><span class="s-num">SLIDE 04 / 08</span></div>
+            <h2 class="s-title">認知行為（REBT／Beck）× 現實治療（WDEP）</h2>
+            <p class="s-lead">「困擾人的不是事件本身，而是人們對事件的<span class="mark">非理性信念</span>」——區分認知駁斥與行為評估！</p>
+          </div>
+        </div>
+        <div class="s-body" style="gap:16px">
+          <!-- Ellis ABCDEF SVG -->
+          <div class="card" style="padding:16px 22px">
+            <strong style="font-size:16.5px;color:var(--sage);margin-bottom:4px">🔄 Ellis 理情行為治療（REBT）ABCDEF 運作歷程</strong>
+            <svg viewBox="0 0 1100 84" width="100%" height="78" aria-label="REBT ABCDEF 流程">
+              <rect x="0" y="10" width="160" height="64" rx="12" fill="#eef5f1" stroke="#bdd6c9" stroke-width="2"/>
+              <text x="80" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#366252">A 誘發事件</text>
+              <text x="80" y="58" text-anchor="middle" font-size="13" fill="#58635c">考卷沒拿第一名</text>
+              <text x="176" y="48" text-anchor="middle" font-size="20" font-weight="800" fill="#7f8a83">→</text>
+              <rect x="192" y="10" width="178" height="64" rx="12" fill="#fdf2ec" stroke="#efc4ac" stroke-width="2"/>
+              <text x="281" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#bc5a2c">B 非理性信念</text>
+              <text x="281" y="58" text-anchor="middle" font-size="13" fill="#58635c">「我一定要考第一」</text>
+              <text x="386" y="48" text-anchor="middle" font-size="20" font-weight="800" fill="#7f8a83">→</text>
+              <rect x="402" y="10" width="155" height="64" rx="12" fill="#f5f2eb" stroke="#d5cdc0" stroke-width="2"/>
+              <text x="479" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#2a312d">C 情緒後果</text>
+              <text x="479" y="58" text-anchor="middle" font-size="13" fill="#58635c">極度焦慮、自覺失敗</text>
+              <text x="573" y="48" text-anchor="middle" font-size="20" font-weight="800" fill="#bc5a2c">⚡</text>
+              <rect x="590" y="10" width="155" height="64" rx="12" fill="#faf3e1" stroke="#e9d6a9" stroke-width="2"/>
+              <text x="667" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#785517">D 駁斥介入</text>
+              <text x="667" y="58" text-anchor="middle" font-size="13" fill="#58635c">實證／邏輯／功能性</text>
+              <text x="761" y="48" text-anchor="middle" font-size="20" font-weight="800" fill="#7f8a83">→</text>
+              <rect x="778" y="10" width="145" height="64" rx="12" fill="#eef5f1" stroke="#bdd6c9" stroke-width="2"/>
+              <text x="850" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#366252">E 有效新哲學</text>
+              <text x="850" y="58" text-anchor="middle" font-size="13" fill="#58635c">建立彈性合理想法</text>
+              <text x="939" y="48" text-anchor="middle" font-size="20" font-weight="800" fill="#7f8a83">→</text>
+              <rect x="955" y="10" width="145" height="64" rx="12" fill="#eef5f1" stroke="#366252" stroke-width="2"/>
+              <text x="1027" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#366252">F 新正向感受</text>
+              <text x="1027" y="58" text-anchor="middle" font-size="13" fill="#58635c">平靜面對下次挑戰</text>
+            </svg>
+          </div>
+          <div class="grid-3">
+            <div class="card sage-soft" style="padding:16px 18px">
+              <strong style="font-size:17.5px;color:var(--sage)">🧩 Beck 認知治療（CT）</strong>
+              <p style="font-size:15px;color:var(--ink-2)">透過「合作經驗主義」覺察<strong>自動化負向思考</strong>與八大認知扭曲（過度類化、二分化、災難化等）。</p>
+            </div>
+            <div class="card warm-soft" style="padding:16px 18px">
+              <strong style="font-size:17.5px;color:var(--warm)">🧪 行為治療（Wolpe 等）</strong>
+              <p style="font-size:15px;color:var(--ink-2)"><strong>系統減敏感法</strong>（放鬆訓練→焦慮階層→逐步暴露）、代幣增強制、正負增強與消弱。</p>
+            </div>
+            <div class="card honey" style="padding:16px 18px">
+              <strong style="font-size:17.5px;color:var(--honey)">🧭 現實治療（Glasser）</strong>
+              <p style="font-size:15px;color:var(--ink-2)"><strong>WDEP</strong>（需求／正在做／<span class="mark">評估行為是否有助達成目標</span>／計畫）；強調不找藉口、不懲罰。</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>對應站內筆記：認知與行為治療學派全解析</span><span>04 / 08</span></div>
+      </section>
+
+      <!-- SLIDE 05 -->
+      <section class="slide" data-title="後現代諮商：SFBT vs. 敘事治療">
+        <div class="s-head">
+          <div>
+            <div class="s-meta"><span class="chapter-pill">CHAPTER 03 · 雙欄對照</span><span class="s-num">SLIDE 05 / 08</span></div>
+            <h2 class="s-title">後現代雙柱：焦點解決（SFBT）vs. 敘事治療</h2>
+            <p class="s-lead">國小校園最常考的兩大後現代短期諮商——都不挖過去創傷，但<span class="mark">提問焦點截然不同</span>！</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="grid-2">
+            <div class="card sage">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="card-h sage">✨ 焦點解決短期治療（SFBT）</div>
+                <span class="chapter-pill">面向未來解決</span>
+              </div>
+              <p style="font-size:15.5px;color:var(--sage);background:var(--sage-tint);padding:10px 14px;border-radius:10px;font-weight:700">
+                核心哲學：「如果沒壞，就別修；如果有效，就多做！」
+              </p>
+              <ul class="bul">
+                <li><strong>奇蹟問句／水晶球問句</strong>：「如果今晚睡覺發生奇蹟，明天醒來問題不見了，你會看到什麼改變？」</li>
+                <li><strong>例外問句</strong>：「有沒有哪一次你其實沒有發脾氣？你是怎麼做到的？」</li>
+                <li><strong>評量問句</strong>：「1 到 10 分，你覺得目前進度在幾分？怎麼往前推 1 分？」</li>
+                <li><strong>因應問句</strong>：「這麼辛苦的處境下，你是怎麼撐到現在的？」</li>
+              </ul>
+            </div>
+            <div class="card warm">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="card-h warm">📖 敘事治療（White &amp; Epston）</div>
+                <span class="chapter-pill warm">改寫生命故事</span>
+              </div>
+              <p style="font-size:15.5px;color:var(--warm);background:var(--warm-tint);padding:10px 14px;border-radius:10px;font-weight:700">
+                核心哲學：「人不是問題，問題才是問題！」
+              </p>
+              <ul class="bul warm">
+                <li><strong>問題外化（Externalizing）</strong>：將情緒擬人化分離（例：「<span class="mark">焦慮什麼時候找上你？</span>」）。</li>
+                <li><strong>解構主流論述</strong>：拆解貼在學生身上的負面問題飽和故事。</li>
+                <li><strong>獨特結果（閃亮時刻）</strong>：找出不被問題控制、曾成功對抗問題的片段。</li>
+                <li><strong>改寫支線故事</strong>：重新命名自我認同，並邀請外部見證人強化新故事。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>對應站內筆記：後現代諮商與焦點解決治療</span><span>05 / 08</span></div>
+      </section>
+
+      <!-- SLIDE 06 -->
+      <section class="slide" data-title="學校三級輔導金字塔與法規黃金數字">
+        <div class="s-head">
+          <div>
+            <div class="s-meta"><span class="chapter-pill">CHAPTER 04 · 制度法規</span><span class="s-num">SLIDE 06 / 08</span></div>
+            <h2 class="s-title">《學生輔導法》三級體制 ＋ 法規黃金數字</h2>
+            <p class="s-lead">初試選擇題必考的分層對象與通報時限，用金字塔圖一次記牢！</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="split-45-55">
+            <div class="card" style="justify-content:center;align-items:center">
+              <div class="card-h sage" style="align-self:flex-start">🔺 學校三級輔導金字塔</div>
+              <svg viewBox="0 0 420 265" width="100%" height="255" aria-label="三級輔導分層金字塔">
+                <!-- 三級 處遇性（頂層） -->
+                <rect x="75" y="14" width="270" height="68" rx="12" fill="#fdf2ec" stroke="#bc5a2c" stroke-width="2.2"/>
+                <text x="210" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#bc5a2c">三級：處遇性輔導（約 1–5%）</text>
+                <text x="210" y="65" text-anchor="middle" font-size="13" fill="#58635c">嚴重適應困難 · 跨專業心理／醫療資源</text>
+                <!-- 二級 介入性（中層） -->
+                <rect x="40" y="96" width="340" height="70" rx="12" fill="#faf3e1" stroke="#d4a03e" stroke-width="2.2"/>
+                <text x="210" y="125" text-anchor="middle" font-size="16" font-weight="800" fill="#785517">二級：介入性輔導（約 10–15%）</text>
+                <text x="210" y="148" text-anchor="middle" font-size="13" fill="#58635c">偏差／高關懷學生 · 專輔個別諮商與家長諮詢</text>
+                <!-- 初級 發展性（底層） -->
+                <rect x="8" y="180" width="404" height="72" rx="12" fill="#eef5f1" stroke="#366252" stroke-width="2.2"/>
+                <text x="210" y="210" text-anchor="middle" font-size="16.5" font-weight="800" fill="#366252">初級：發展性輔導（全校全體學生）</text>
+                <text x="210" y="234" text-anchor="middle" font-size="13" fill="#2a312d">全體教師共同負責 · 預防推廣、生命教育與班級經營</text>
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card warm-soft" style="padding:18px 20px">
+                <div class="card-h warm">⏱️ 兒少保與校園安全黃金時限</div>
+                <ul class="bul warm">
+                  <li><strong>知悉立即通報（至遲 24 小時內）</strong>：家暴、性平、兒虐、霸凌等法定責任通報。</li>
+                  <li><strong>4 日內</strong>：主管機關提出調查評估報告。</li>
+                  <li><strong>72 小時內</strong>：兒少緊急安置期限（延長須向法院聲請）。</li>
+                </ul>
+              </div>
+              <div class="card sage-soft" style="padding:18px 20px">
+                <div class="card-h sage">⚖️ 《少年事件處理法》核心數字</div>
+                <ul class="bul">
+                  <li><strong>少年年齡定義</strong>：12 歲以上、未滿 18 歲（7–12 歲觸法已改由教育社政處理）。</li>
+                  <li><strong>保護處分執行</strong>：至多執行至滿 <strong>21 歲</strong>止；法定代理人親職教育輔導 <strong>8 ～ 50 小時</strong>。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>對應站內筆記：學校三級輔導體制與諮商歷程、青少年偏差行為</span><span>06 / 08</span></div>
+      </section>
+
+      <!-- SLIDE 07 -->
+      <section class="slide" data-title="115 年國小教檢官方真題實戰">
+        <div class="s-head">
+          <div>
+            <div class="s-meta"><span class="chapter-pill warm">CHAPTER 05 · 真題演練</span><span class="s-num">SLIDE 07 / 08</span></div>
+            <h2 class="s-title">115 年國小教檢真題：含官方疑義釋復！</h2>
+            <p class="s-lead">直接演練 115 年度《學習者發展與適性輔導》高鑑別度諮商實務題（點擊揭曉官方解析）。</p>
+          </div>
+        </div>
+        <div class="s-body">
+          <div class="grid-2">
+            <div class="card sage">
+              <span class="chapter-pill">🏛️ 115 教檢｜學習者發展與適性輔導 第 18 題</span>
+              <p style="font-size:17px;line-height:1.65;color:var(--ink);font-weight:600">
+                小茶常因焦慮導致考試失利。老師詢問小茶：「<strong>焦慮什麼時候找上你？</strong>」此問話屬於以下哪一項技術？
+              </p>
+              <p style="font-size:15.5px;color:var(--ink-2)">(A) 認知重建　(B) 問題外化　(C) 行為塑造　(D) 情緒標籤</p>
+              <div class="answer-box" id="cAns1">
+                <strong>✅ 官方正解：(B) 問題外化</strong><br>
+                破題關鍵：敘事治療將「焦慮」擬人化並與小茶本人分離（人不是問題，問題才是問題）。
+              </div>
+              <button type="button" class="quiz-reveal-btn" data-reveal="cAns1">🔍 點擊揭曉官方答案與破題</button>
+            </div>
+            <div class="card warm">
+              <span class="chapter-pill warm">🏛️ 115 教檢｜第 23 題（★官方試題疑義釋復）</span>
+              <p style="font-size:17px;line-height:1.65;color:var(--ink);font-weight:600">
+                老師問：「我發現你上臺報告時會握緊拳頭，<strong>當握拳時，你當下有什麼樣的感覺？</strong>」較符合哪一種心理諮商學派？
+              </p>
+              <p style="font-size:15.5px;color:var(--ink-2)">(A) 認知行為　(B) 精神分析　(C) 現實治療　(D) 完形治療</p>
+              <div class="answer-box" id="cAns2">
+                <strong>✅ 官方釋復維持正解：(D) 完形治療</strong><br>
+                破題關鍵：聚焦「此時此刻的身體反應與當下感受覺察」屬完形；現實治療 WDEP 的評估（E）則重「檢視行為是否有助達成目標」。
+              </div>
+              <button type="button" class="quiz-reveal-btn warm" data-reveal="cAns2">🔍 點擊揭曉官方釋復與破題</button>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>完整 18 題 115 教檢官方試題已收錄於平台「互動題庫」模組</span><span>07 / 08</span></div>
+      </section>
+
+      <!-- SLIDE 08 -->
+      <section class="slide" data-title="考場口訣總結與延伸學習">
+        <div class="s-head">
+          <div>
+            <div class="s-meta"><span class="chapter-pill honey">CHAPTER 06 · 考場總結</span><span class="s-num">SLIDE 08 / 08</span></div>
+            <h2 class="s-title">考前三句黃金口訣 ＋ 站內延伸複習</h2>
+            <p class="s-lead">考場看題眼 5 秒鎖定答案，把輔導原理變成高分防線。</p>
+          </div>
+        </div>
+        <div class="s-body" style="gap:22px">
+          <div class="grid-3">
+            <div class="card honey" style="padding:22px">
+              <span class="chapter-pill honey">口訣 01 · 諮商技術</span>
+              <div class="card-h honey" style="font-size:23px;margin-top:4px">空椅當下找完形<br>外化敘事奇蹟焦</div>
+              <p style="font-size:15.5px;color:var(--ink-2);line-height:1.6">完形重覺察與未竟事物；敘事外化改寫故事；SFBT 找例外與奇蹟問句。</p>
+            </div>
+            <div class="card sage-soft" style="padding:22px">
+              <span class="chapter-pill">口訣 02 · 偏差與語言</span>
+              <div class="card-h sage" style="font-size:23px;margin-top:4px">社會鍵「依奉參信」<br>語言「布說溫聽」</div>
+              <p style="font-size:15.5px;color:var(--ink-2);line-height:1.6">Hirschi 社會鍵四元素（依附、奉獻、參與、信念）；布羅卡說、溫尼克聽。</p>
+            </div>
+            <div class="card warm-soft" style="padding:22px">
+              <span class="chapter-pill warm">口訣 03 · 校園法規</span>
+              <div class="card-h warm" style="font-size:23px;margin-top:4px">通報 24、報告 4<br>緊急安置 72</div>
+              <p style="font-size:15.5px;color:var(--ink-2);line-height:1.6">初級發展全校、次級介入專輔、三級處遇跨專業，黃金數字絕不混淆。</p>
+            </div>
+          </div>
+          <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;padding:18px 24px">
+            <div>
+              <strong style="font-size:17.5px;color:var(--sage)">🔗 站內延伸學習（串聯跨科主題樞紐）</strong>
+              <p style="font-size:15px;color:var(--ink-2);margin-top:4px">回到主平台「主題樞紐 → 十大諮商學派、完形覺察與後現代敘事治療」，同步複習《諮商心理學派大對照表》與教心防衛機轉！</p>
+            </div>
+            <span class="chapter-pill">🎉 完成本單元簡報</span>
+          </div>
+        </div>
+        <div class="s-foot"><span>AI 教甄智慧學習平台 · 輔導原理 16:9 日系教學簡報</span><span>08 / 08</span></div>
+      </section>
+
+    </div>
+  </div>
+  <nav class="dock" aria-label="簡報控制列">
+    <button type="button" class="dock-btn" id="prevBtn">← 上一頁</button>
+    <div class="dots" id="dotsWrap"></div>
+    <span class="dock-counter" id="counter">01 / 08</span>
+    <button type="button" class="dock-btn" id="nextBtn">下一頁 →</button>
+    <button type="button" class="dock-btn" id="fsBtn" title="全螢幕放映 (F)">⛶ 全螢幕</button>
+  </nav>
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const stageWrap = document.getElementById("stageWrap");
+      const dotsWrap = document.getElementById("dotsWrap");
+      const counter = document.getElementById("counter");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const fsBtn = document.getElementById("fsBtn");
+      let current = 0;
+      function scaleStage() {
+        const scale = Math.min((window.innerWidth - 32) / 1280, (window.innerHeight - 74) / 720, 1.25);
+        stageWrap.style.transform = `scale(${Math.max(scale, 0.25)})`;
+      }
+      function renderDots() {
+        dotsWrap.innerHTML = slides.map((s, i) => `<button type="button" class="dot ${i === current ? "active" : ""}" title="${s.dataset.title || ""}" data-idx="${i}"></button>`).join("");
+        dotsWrap.querySelectorAll(".dot").forEach((d) => d.addEventListener("click", () => goTo(Number(d.dataset.idx))));
+      }
+      function goTo(idx) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        renderDots();
+      }
+      prevBtn.addEventListener("click", () => goTo(current - 1));
+      nextBtn.addEventListener("click", () => goTo(current + 1));
+      fsBtn.addEventListener("click", () => (!document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.()));
+      document.querySelectorAll("[data-reveal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const box = document.getElementById(btn.getAttribute("data-reveal"));
+          if (!box) return;
+          const shown = box.classList.toggle("show");
+          btn.textContent = shown ? "🔼 收合解析" : "🔍 點擊揭曉官方答案與破題";
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === "f" || e.key === "F") (!document.fullscreenElement ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.());
+      });
+      window.addEventListener("resize", scaleStage);
+      scaleStage();
+      const hashMatch = (window.location.hash || "").match(/slide=(\d+)/);
+      goTo((Number(new URLSearchParams(window.location.search).get("slide") || (hashMatch && hashMatch[1])) || 1) - 1);
+    })();
+  </script>
+</body>
+</html>

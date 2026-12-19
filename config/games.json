@@ -1,0 +1,56 @@
+[
+  {
+    "id": "game-padlet-penguin-rpg",
+    "title": "教甄冒險島：企鵝教師養成記",
+    "platform": "Padlet Arcade",
+    "genre": "2D 像素風 RPG 冒險答題",
+    "subject": "all",
+    "subjectLabel": "六大教甄考科綜合挑戰",
+    "url": "https://arcade.padlet.com/game/VKZGAP8Prm?link_shared=1",
+    "summary": "化身可愛企鵝勇者探索「行政城堡、哲學圖書館、社會森林、心靈研究所、評量試煉塔、教學學院」六大關卡！答對 115 學年度五大考區真題即可發動攻擊，擊敗冰晶史萊姆等守關怪物蒐集徽章、解鎖冰雪魔王城堡，免註冊直接暢玩。",
+    "features": [
+      "🐧 2D RPG 六大學院大地圖探索 × 寶箱／旅店／商店",
+      "⚔️ 答題攻擊怪物・答錯自動再練強化記憶",
+      "📜 115 五大考區歷屆考題大挑戰（中區／新北／桃園／臺北／高雄）",
+      "🏆 內建錯題特訓、學習紀錄與徽章蒐集"
+    ],
+    "screenshots": [
+      {
+        "file": "games/penguin-rpg/01-title-screen.jpg",
+        "badge": "01 · 遊戲主畫面",
+        "title": "《教甄冒險島：企鵝教師養成記》起始選單",
+        "caption": "可愛森林弓箭手企鵝迎接考生！支援繼續遊戲、重新開始冒險、歷屆考題大挑戰、錯題特訓、學習紀錄與教材來源查閱。"
+      },
+      {
+        "file": "games/penguin-rpg/02-world-map.jpg",
+        "badge": "02 · 六大考科大地圖",
+        "title": "六大教甄學院探索 × 冰雪魔王城堡",
+        "caption": "操控企鵝走進「1. 行政城堡、2. 哲學圖書館、3. 社會森林、4. 心靈研究所、5. 評量試煉塔、6. 教學學院」，並有企鵝村長、旅店、商店與隱藏寶箱。"
+      },
+      {
+        "file": "games/penguin-rpg/03-boss-battle.jpg",
+        "badge": "03 · 關卡對戰介面",
+        "title": "行政城堡 × 冰晶史萊姆答題對戰",
+        "caption": "可自由切換中區聯盟、臺北市、桃園市、高雄市、新北市或混合練習；答對攻擊怪物、答錯扣 1 點生命且錯題會再出現一次，過關可得智慧徽章與金幣。"
+      },
+      {
+        "file": "games/penguin-rpg/04-exam-challenge.jpg",
+        "badge": "04 · 歷屆考題大挑戰",
+        "title": "115 學年度五大考區模擬刷題模式",
+        "caption": "自由選擇五大考區 115 學年度教育專業科目，彈性設定 10 / 20 / 30 / 40 / 50 題與隨機抽題，提供百分制計分與即時試卷進度條。"
+      }
+    ],
+    "recommendedSlides": [
+      "slide-measurement-core",
+      "slide-counseling-core",
+      "slide-administration-core",
+      "slide-philosophy-core"
+    ],
+    "topicIds": [
+      "topic-piaget-vygotsky",
+      "topic-measurement-core",
+      "topic-counseling-schools",
+      "topic-admin-leadership"
+    ]
+  }
+]

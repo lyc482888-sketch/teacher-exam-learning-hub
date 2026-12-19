@@ -1,0 +1,342 @@
+/* ==========================================================================
+   AI 教甄智慧學習平台｜互動考點手帳統一視覺覆寫樣式表
+   對齊 edu-study-cards（清新教育講義風／溫潤筆記本風）Design Tokens
+   ========================================================================== */
+
+:root {
+  /* 統一平台色票（清新教育講義風） */
+  --hub-desk: #ede9e0;
+  --hub-paper: #fdfbf7;
+  --hub-dot: #dfd7c8;
+  --hub-card: #ffffff;
+  --hub-border: #e4ddd0;
+  --hub-ink: #2a312d;
+  --hub-ink-2: #58635c;
+  --hub-ink-muted: #7f8a83;
+  --hub-sage: #366252;
+  --hub-sage-mid: #4e806e;
+  --hub-sage-tint: #eef5f1;
+  --hub-sage-border: #bdd6c9;
+  --hub-warm: #bc5a2c;
+  --hub-warm-mid: #d67647;
+  --hub-warm-tint: #fdf2ec;
+  --hub-warm-border: #efc4ac;
+  --hub-honey: #785517;
+  --hub-honey-accent: #d4a03e;
+  --hub-honey-tint: #faf3e1;
+  --hub-honey-border: #e9d6a9;
+
+  /* 覆寫：測驗評量手帳變數 */
+  --primary: #366252 !important;
+  --primary-light: #4e806e !important;
+  --primary-dark: #25473b !important;
+  --secondary: #bc5a2c !important;
+  --accent-coral: #bc5a2c !important;
+  --accent-amber: #d4a03e !important;
+  --bg: #ede9e0 !important;
+  --card-bg: #fdfbf7 !important;
+  --card-border: #e4ddd0 !important;
+  --text-main: #2a312d !important;
+  --text-muted: #58635c !important;
+  --highlight: #366252 !important;
+  --success: #366252 !important;
+
+  /* 覆寫：教育行政／哲學人物／輔導原理手帳共用變數 */
+  --bg-cream: #fdfbf7 !important;
+  --card-white: #ffffff !important;
+  --primary-navy: #366252 !important;
+  --primary-slate: #4e806e !important;
+  --primary-clay: #366252 !important;
+  --primary-green: #366252 !important;
+  --primary-soft: #eef5f1 !important;
+  --accent-gold: #bc5a2c !important;
+  --accent-gold-soft: #fdf2ec !important;
+  --accent-teal: #366252 !important;
+  --accent-teal-soft: #eef5f1 !important;
+  --accent-blue: #4e806e !important;
+  --accent-blue-soft: #eef5f1 !important;
+  --accent-purple: #bc5a2c !important;
+  --accent-purple-soft: #fdf2ec !important;
+  --accent-mint: #366252 !important;
+  --accent-mint-soft: #eef5f1 !important;
+  --accent-lavender: #bc5a2c !important;
+  --accent-lavender-soft: #fdf2ec !important;
+  --accent-amber-soft: #faf3e1 !important;
+  --morandi-blue: #366252 !important;
+  --morandi-blue-light: #eef5f1 !important;
+  --morandi-green: #4e806e !important;
+  --morandi-green-light: #eef5f1 !important;
+  --morandi-gold: #bc5a2c !important;
+  --morandi-gold-light: #fdf2ec !important;
+  --morandi-purple: #8f6215 !important;
+  --morandi-purple-light: #faf3e1 !important;
+  --text-dark: #2a312d !important;
+  --text-sub: #58635c !important;
+  --border-soft: #e4ddd0 !important;
+  --shadow-pastel: 0 12px 30px rgba(42, 49, 45, 0.09) !important;
+  --shadow-card: 0 4px 12px rgba(42, 49, 45, 0.06) !important;
+}
+
+body {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif !important;
+  background: var(--hub-desk) !important;
+  color: var(--hub-ink) !important;
+}
+
+/* ==========================================================================
+   Family A：測驗與評量手帳（原深色科技風 → 溫潤筆記講義風）
+   ========================================================================== */
+header {
+  background: var(--hub-paper) !important;
+  border-bottom: 1px solid var(--hub-border) !important;
+  backdrop-filter: none !important;
+  position: relative;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--hub-sage) 0 50%, var(--hub-warm) 50% 100%);
+}
+
+.brand {
+  color: var(--hub-ink) !important;
+  font-family: "Noto Serif TC", serif !important;
+}
+
+.brand-badge {
+  background: var(--hub-sage) !important;
+  color: #ffffff !important;
+}
+
+.slide-progress {
+  color: var(--hub-ink-2) !important;
+  font-weight: 600 !important;
+}
+
+.slide-deck {
+  background: var(--hub-paper) !important;
+  background-image: radial-gradient(var(--hub-dot) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  border: 1px solid var(--hub-border) !important;
+  box-shadow: 0 12px 32px rgba(42, 49, 45, 0.09) !important;
+  backdrop-filter: none !important;
+}
+
+.slide-deck::before {
+  content: "";
+  display: block;
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--hub-sage) 0 50%, var(--hub-warm) 50% 100%);
+}
+
+.slide-header {
+  border-bottom: 1.5px solid var(--hub-border) !important;
+}
+
+.slide-category {
+  color: var(--hub-sage) !important;
+}
+
+.slide-title {
+  font-family: "Noto Serif TC", serif !important;
+  color: var(--hub-ink) !important;
+}
+
+.slide-subtitle {
+  color: var(--hub-ink-2) !important;
+}
+
+.slide-badge {
+  background: var(--hub-sage-tint) !important;
+  color: var(--hub-sage) !important;
+  border: 1px solid var(--hub-sage-border) !important;
+}
+
+.content-box {
+  background: var(--hub-card) !important;
+  border: 1px solid var(--hub-border) !important;
+  box-shadow: 0 3px 10px rgba(42, 49, 45, 0.04) !important;
+}
+
+.content-box:hover {
+  border-color: var(--hub-sage-border) !important;
+  background: #ffffff !important;
+}
+
+.content-box.highlight-primary { border-left: 4px solid var(--hub-sage) !important; }
+.content-box.highlight-blue { border-left: 4px solid var(--hub-sage-mid) !important; }
+.content-box.highlight-coral { border-left: 4px solid var(--hub-warm) !important; }
+.content-box.highlight-amber { border-left: 4px solid var(--hub-honey-accent) !important; }
+
+.box-title {
+  color: var(--hub-ink) !important;
+  font-family: "Noto Serif TC", serif !important;
+}
+
+.box-desc,
+ul.styled-list {
+  color: var(--hub-ink-2) !important;
+}
+
+ul.styled-list li::before {
+  color: var(--hub-sage) !important;
+}
+
+.hl { color: var(--hub-sage) !important; }
+.hl-coral { color: var(--hub-warm) !important; }
+.hl-amber { color: var(--hub-honey) !important; }
+.hl-green { color: var(--hub-sage-mid) !important; }
+
+/* 覆寫內聯淺紫公式字色，確保淺紙底清晰高對比 */
+.slide-deck [style*="#a5b4fc"] {
+  color: var(--hub-sage) !important;
+}
+
+.table-container {
+  border: 1px solid var(--hub-border) !important;
+  background: var(--hub-card) !important;
+}
+
+table.data-table th {
+  background: var(--hub-sage-tint) !important;
+  color: var(--hub-sage) !important;
+  border-bottom: 1.5px solid var(--hub-sage-border) !important;
+}
+
+table.data-table td {
+  color: var(--hub-ink) !important;
+  border-bottom: 1px solid var(--hub-border) !important;
+}
+
+table.data-table tr:hover td {
+  background: var(--hub-honey-tint) !important;
+}
+
+.formula-banner {
+  background: var(--hub-honey-tint) !important;
+  border: 1.5px dashed var(--hub-honey-border) !important;
+}
+
+.formula-label {
+  color: var(--hub-honey) !important;
+  font-weight: 700 !important;
+}
+
+.formula-code {
+  color: var(--hub-ink) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--hub-honey-border) !important;
+}
+
+footer {
+  background: var(--hub-paper) !important;
+  border-top: 1px solid var(--hub-border) !important;
+  backdrop-filter: none !important;
+}
+
+button.btn {
+  background: var(--hub-card) !important;
+  border: 1px solid var(--hub-border) !important;
+  color: var(--hub-ink) !important;
+}
+
+button.btn:hover:not(:disabled) {
+  background: var(--hub-sage) !important;
+  border-color: var(--hub-sage) !important;
+  color: #ffffff !important;
+}
+
+.dot {
+  background: #d5cdc0 !important;
+}
+
+.dot.active {
+  background: var(--hub-sage) !important;
+  box-shadow: none !important;
+}
+
+.kbd-hint {
+  color: var(--hub-ink-muted) !important;
+}
+
+kbd {
+  background: var(--hub-card) !important;
+  border: 1px solid var(--hub-border) !important;
+  color: var(--hub-ink-2) !important;
+}
+
+/* ==========================================================================
+   Family B：教育行政／教育人物哲學／輔導原理手帳（.deck-stage 系列）
+   ========================================================================== */
+.deck-stage {
+  background: var(--hub-paper) !important;
+  background-image: radial-gradient(var(--hub-dot) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  border: 1px solid var(--hub-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 32px rgba(42, 49, 45, 0.09) !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.deck-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--hub-sage) 0 50%, var(--hub-warm) 50% 100%);
+  z-index: 20;
+}
+
+.deck-stage h1,
+.deck-stage h2,
+.deck-stage .slide-h1,
+.deck-stage .header-title,
+.deck-stage .hero-title {
+  font-family: "Noto Serif TC", serif !important;
+}
+
+.deck-stage .top-bar,
+.deck-stage .deck-header,
+.deck-stage .slide-topbar {
+  background: rgba(253, 251, 247, 0.94) !important;
+  border-bottom: 1px solid var(--hub-border) !important;
+}
+
+.deck-stage .card,
+.deck-stage .info-card,
+.deck-stage .compare-card,
+.deck-stage .box,
+.deck-stage .panel-card {
+  background: var(--hub-card) !important;
+  border-color: var(--hub-border) !important;
+}
+
+.deck-stage table th {
+  background: var(--hub-sage-tint) !important;
+  color: var(--hub-sage) !important;
+}
+
+.deck-stage .nav-btn,
+.deck-stage .ctrl-btn,
+.deck-stage .control-btn {
+  background: var(--hub-card) !important;
+  color: var(--hub-ink) !important;
+  border: 1px solid var(--hub-border) !important;
+}
+
+.deck-stage .nav-btn:hover,
+.deck-stage .ctrl-btn:hover,
+.deck-stage .control-btn:hover {
+  background: var(--hub-sage) !important;
+  color: #ffffff !important;
+  border-color: var(--hub-sage) !important;
+}
