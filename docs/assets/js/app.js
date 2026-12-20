@@ -265,15 +265,27 @@
     const answeredCount = Object.keys(state.quizAnswers).filter((id) => quizIdSet.has(id)).length;
     const demo = DATA.site.youtubeDemo;
 
+    const isFileProtocol = window.location.protocol === "file:";
     const demoHtml =
       demo && demo.embedId
-        ? `<div class="demo-box">
-            <div>
-              <h3>🎬 ${escapeHtml(demo.title)}</h3>
-              <p>${escapeHtml(demo.note || "")}</p>
+        ? `<div class="demo-box demo-live">
+            <div class="demo-header">
+              <div>
+                <h3>🎬 ${escapeHtml(demo.title)}</h3>
+                <p>${escapeHtml(demo.note || "")}</p>
+              </div>
+              <a class="btn btn-warm btn-sm" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener">▶ 前往 YouTube 觀看 ↗</a>
             </div>
-            <a class="btn btn-warm btn-sm" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener">前往 YouTube 觀看 ↗</a>
-            <iframe class="video-frame" src="https://www.youtube.com/embed/${escapeHtml(demo.embedId)}" allowfullscreen title="YouTube Demo"></iframe>
+            <div class="video-frame-wrap">
+              ${
+                isFileProtocol
+                  ? `<a class="video-poster-link" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener" title="前往 YouTube 播放專案 Demo 影片">
+                      <img src="https://i.ytimg.com/vi/${escapeHtml(demo.embedId)}/hqdefault.jpg" alt="${escapeHtml(demo.title)}" />
+                      <span class="video-play-badge">▶ 點擊前往 YouTube 播放（GitHub Pages 線上版支援站內直接嵌入播放）</span>
+                    </a>`
+                  : `<iframe class="video-frame" src="https://www.youtube.com/embed/${escapeHtml(demo.embedId)}?rel=0" title="${escapeHtml(demo.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+              }
+            </div>
           </div>`
         : `<div class="demo-box">
             <div>

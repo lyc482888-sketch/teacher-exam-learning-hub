@@ -3,15 +3,15 @@
   "enTitle": "Primary Teacher Exam Learning Hub",
   "subtitle": "國小教師甄試教育專業科目｜模組化自主學習中心",
   "description": "整合六大教甄考科 122 篇筆記、4 份 16:9 日系教學簡報、5 組學習圖卡與 148 題 115 學年度官方歷屆真題（教檢＋五區教甄，零自編題），以「知識主題」為核心串聯分散的學習資源。",
-  "stageLabel": "第四階段：Padlet Arcade 遊戲整合、跨科圖卡與 115 官方真題庫（Stage 4）",
+  "stageLabel": "臺灣國小教師甄試・教育專業科目自主學習平台",
   "author": "教師專業發展研究所研究生",
   "repoUrl": "https://github.com/lyc482888-sketch/teacher-exam-learning-hub",
   "youtubeDemo": {
-    "status": "placeholder",
+    "status": "published",
     "title": "三分鐘專案介紹與平台 Demo 影片",
-    "note": "影片將於第六階段錄製上傳 YouTube 後，直接於 config/site.json 填入影片連結與嵌入 ID，即可於首頁即時播放。",
-    "url": "",
-    "embedId": ""
+    "note": "三分鐘快速認識 AI 教甄智慧學習平台：六大考科知識庫、16:9 教學簡報、手繪學習圖卡、企鵝 RPG 遊戲與 148 題官方真題庫實機導覽。",
+    "url": "https://youtu.be/ulwuUy1gFC0",
+    "embedId": "ulwuUy1gFC0"
   },
   "sourceRepos": [
     {

@@ -97,14 +97,70 @@
       if (found) {
         return `<button type="button" class="wikilink-btn" data-open-note="${escapeHtml(found.id)}">${escapeHtml(label)}</button>`;
       }
-      return `<span class="wikilink-missing" title="此關聯筆記將於第三階段全量匯入">${escapeHtml(label)}</span>`;
+      return `<span class="wikilink-missing" title="延伸閱讀關鍵概念">${escapeHtml(label)}</span>`;
     });
+
+    // 修正 CommonMark 在中文緊接全形引號（如：**「...」**）時無法解析粗體的限制（排除程式碼區塊）
+    safeText = safeText
+      .split(/(```[\s\S]*?```)/g)
+      .map((seg, i) => (i % 2 === 1 ? seg : seg.replace(/\*\*([^\n*]+?)\*\*/g, "<strong>$1</strong>")))
+      .join("");
 
     let html = window.marked ? window.marked.parse(safeText) : `<pre>${escapeHtml(safeText)}</pre>`;
 
     // 還原數學公式
     html = html.replace(/@@MATH_(?:BLOCK|INLINE)_(\d+)@@/g, (_, i) => mathTokens[Number(i)] || "");
     container.innerHTML = html;
+
+    // 執行 Mermaid 流程圖渲染（將 ```mermaid 語法轉為視覺化心智圖／概念架構圖）
+    const mermaidCodes = container.querySelectorAll("pre > code.language-mermaid");
+    if (mermaidCodes.length && window.mermaid) {
+      const mermaidNodes = [];
+      mermaidCodes.forEach((codeEl) => {
+        const wrap = document.createElement("div");
+        wrap.className = "mermaid-wrap";
+        const diag = document.createElement("div");
+        diag.className = "mermaid";
+        diag.textContent = codeEl.textContent || "";
+        wrap.appendChild(diag);
+        codeEl.parentElement.replaceWith(wrap);
+        mermaidNodes.push(diag);
+      });
+      try {
+        const isDark = state.theme === "dark";
+        window.mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "loose",
+          theme: "base",
+          themeVariables: isDark
+            ? {
+                primaryColor: "#243b33",
+                primaryTextColor: "#f3efe6",
+                primaryBorderColor: "#63a38c",
+                lineColor: "#8ec4b0",
+                secondaryColor: "#3a2922",
+                tertiaryColor: "#383022",
+                clusterBkg: "#1e2724",
+                clusterBorder: "#4e7c6c",
+                fontFamily: "'Noto Sans TC', sans-serif"
+              }
+            : {
+                primaryColor: "#eef5f1",
+                primaryTextColor: "#2d3a35",
+                primaryBorderColor: "#366252",
+                lineColor: "#366252",
+                secondaryColor: "#fdf2ec",
+                tertiaryColor: "#faf3e1",
+                clusterBkg: "#fdfbf7",
+                clusterBorder: "#bc5a2c",
+                fontFamily: "'Noto Sans TC', sans-serif"
+              }
+        });
+        window.mermaid.run({ nodes: mermaidNodes });
+      } catch (err) {
+        // 離線或語法異常時保留原文字不影響閱讀
+      }
+    }
 
     // 執行 KaTeX auto-render
     if (window.renderMathInElement) {
@@ -209,22 +265,34 @@
     const answeredCount = Object.keys(state.quizAnswers).filter((id) => quizIdSet.has(id)).length;
     const demo = DATA.site.youtubeDemo;
 
+    const isFileProtocol = window.location.protocol === "file:";
     const demoHtml =
       demo && demo.embedId
-        ? `<div class="demo-box">
-            <div>
-              <h3>🎬 ${escapeHtml(demo.title)}</h3>
-              <p>${escapeHtml(demo.note || "")}</p>
+        ? `<div class="demo-box demo-live">
+            <div class="demo-header">
+              <div>
+                <h3>🎬 ${escapeHtml(demo.title)}</h3>
+                <p>${escapeHtml(demo.note || "")}</p>
+              </div>
+              <a class="btn btn-warm btn-sm" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener">▶ 前往 YouTube 觀看 ↗</a>
             </div>
-            <a class="btn btn-warm btn-sm" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener">前往 YouTube 觀看 ↗</a>
-            <iframe class="video-frame" src="https://www.youtube.com/embed/${escapeHtml(demo.embedId)}" allowfullscreen title="YouTube Demo"></iframe>
+            <div class="video-frame-wrap">
+              ${
+                isFileProtocol
+                  ? `<a class="video-poster-link" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener" title="前往 YouTube 播放專案 Demo 影片">
+                      <img src="https://i.ytimg.com/vi/${escapeHtml(demo.embedId)}/hqdefault.jpg" alt="${escapeHtml(demo.title)}" />
+                      <span class="video-play-badge">▶ 點擊前往 YouTube 播放（GitHub Pages 線上版支援站內直接嵌入播放）</span>
+                    </a>`
+                  : `<iframe class="video-frame" src="https://www.youtube.com/embed/${escapeHtml(demo.embedId)}?rel=0" title="${escapeHtml(demo.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+              }
+            </div>
           </div>`
         : `<div class="demo-box">
             <div>
-              <h3>🎬 ${escapeHtml(demo.title)}（預留區塊）</h3>
+              <h3>🎬 ${escapeHtml(demo.title)}</h3>
               <p>${escapeHtml(demo.note)}</p>
             </div>
-            <span class="pill pill-honey">階段六上線（≤ 3 分鐘）</span>
+            <span class="pill pill-honey">影片即將上線（≤ 3 分鐘）</span>
           </div>`;
 
     const subjectCards = DATA.subjects
