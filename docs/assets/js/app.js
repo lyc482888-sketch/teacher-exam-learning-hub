@@ -100,11 +100,67 @@
       return `<span class="wikilink-missing" title="延伸閱讀關鍵概念">${escapeHtml(label)}</span>`;
     });
 
+    // 修正 CommonMark 在中文緊接全形引號（如：**「...」**）時無法解析粗體的限制（排除程式碼區塊）
+    safeText = safeText
+      .split(/(```[\s\S]*?```)/g)
+      .map((seg, i) => (i % 2 === 1 ? seg : seg.replace(/\*\*([^\n*]+?)\*\*/g, "<strong>$1</strong>")))
+      .join("");
+
     let html = window.marked ? window.marked.parse(safeText) : `<pre>${escapeHtml(safeText)}</pre>`;
 
     // 還原數學公式
     html = html.replace(/@@MATH_(?:BLOCK|INLINE)_(\d+)@@/g, (_, i) => mathTokens[Number(i)] || "");
     container.innerHTML = html;
+
+    // 執行 Mermaid 流程圖渲染（將 ```mermaid 語法轉為視覺化心智圖／概念架構圖）
+    const mermaidCodes = container.querySelectorAll("pre > code.language-mermaid");
+    if (mermaidCodes.length && window.mermaid) {
+      const mermaidNodes = [];
+      mermaidCodes.forEach((codeEl) => {
+        const wrap = document.createElement("div");
+        wrap.className = "mermaid-wrap";
+        const diag = document.createElement("div");
+        diag.className = "mermaid";
+        diag.textContent = codeEl.textContent || "";
+        wrap.appendChild(diag);
+        codeEl.parentElement.replaceWith(wrap);
+        mermaidNodes.push(diag);
+      });
+      try {
+        const isDark = state.theme === "dark";
+        window.mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "loose",
+          theme: "base",
+          themeVariables: isDark
+            ? {
+                primaryColor: "#243b33",
+                primaryTextColor: "#f3efe6",
+                primaryBorderColor: "#63a38c",
+                lineColor: "#8ec4b0",
+                secondaryColor: "#3a2922",
+                tertiaryColor: "#383022",
+                clusterBkg: "#1e2724",
+                clusterBorder: "#4e7c6c",
+                fontFamily: "'Noto Sans TC', sans-serif"
+              }
+            : {
+                primaryColor: "#eef5f1",
+                primaryTextColor: "#2d3a35",
+                primaryBorderColor: "#366252",
+                lineColor: "#366252",
+                secondaryColor: "#fdf2ec",
+                tertiaryColor: "#faf3e1",
+                clusterBkg: "#fdfbf7",
+                clusterBorder: "#bc5a2c",
+                fontFamily: "'Noto Sans TC', sans-serif"
+              }
+        });
+        window.mermaid.run({ nodes: mermaidNodes });
+      } catch (err) {
+        // 離線或語法異常時保留原文字不影響閱讀
+      }
+    }
 
     // 執行 KaTeX auto-render
     if (window.renderMathInElement) {
