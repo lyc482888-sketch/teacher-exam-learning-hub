@@ -1,8 +1,10 @@
 # AI 教甄智慧學習平台（teacher-exam-learning-hub）
 
-> **目前開發進度**：第四階段完成——六大考科 122 篇筆記、4 份 16:9 日系教學簡報、5 組學習圖卡＋2 張 IG 社群海報、148 題 115 學年度官方歷屆真題（教檢＋新北／臺北／桃園／高雄／中區聯盟教甄，零 AI 自編題）與 Padlet Arcade《教甄冒險島》RPG 遊戲全站整合（Stage 4）  
+> **線上公開平台**：https://lyc482888-sketch.github.io/teacher-exam-learning-hub/  
+> **三分鐘 Demo 影片**：https://youtu.be/ulwuUy1gFC0  
+> **平台內容總覽**：六大考科 122 篇筆記（支援 KaTeX 數學式與 Mermaid 架構圖）、11 組跨科主題樞紐、4 份 16:9 日系教學簡報、5 組學習圖卡＋2 張 IG 社群海報、148 題 115 學年度官方歷屆真題（零 AI 自編題）與 Padlet Arcade《教甄冒險島》RPG 遊戲實機展示牆  
 > **目標使用者**：準備臺灣國小教師甄試（教育專業科目）的考生  
-> **預計發布方式**：GitHub Pages（發布來源：`main` 分支 `/docs` 目錄）
+> **發布方式**：GitHub Pages（發布來源：`main` 分支 `/docs` 目錄）
 
 ---
 

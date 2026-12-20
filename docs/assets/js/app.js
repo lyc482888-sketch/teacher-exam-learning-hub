@@ -269,19 +269,20 @@
     const demoHtml =
       demo && demo.embedId
         ? `<div class="demo-box demo-live">
-            <div class="demo-header">
-              <div>
-                <h3>🎬 ${escapeHtml(demo.title)}</h3>
-                <p>${escapeHtml(demo.note || "")}</p>
+            <div class="demo-info">
+              <span class="pill pill-honey" style="margin-bottom:8px">⏱ 3 分鐘平台實機導覽</span>
+              <h3>🎬 ${escapeHtml(demo.title)}</h3>
+              <p>${escapeHtml(demo.note || "")}</p>
+              <div style="margin-top:12px">
+                <a class="btn btn-warm btn-sm" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener">▶ 前往 YouTube 觀看 ↗</a>
               </div>
-              <a class="btn btn-warm btn-sm" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener">▶ 前往 YouTube 觀看 ↗</a>
             </div>
             <div class="video-frame-wrap">
               ${
                 isFileProtocol
                   ? `<a class="video-poster-link" href="${escapeHtml(demo.url)}" target="_blank" rel="noopener" title="前往 YouTube 播放專案 Demo 影片">
                       <img src="https://i.ytimg.com/vi/${escapeHtml(demo.embedId)}/hqdefault.jpg" alt="${escapeHtml(demo.title)}" />
-                      <span class="video-play-badge">▶ 點擊前往 YouTube 播放（GitHub Pages 線上版支援站內直接嵌入播放）</span>
+                      <span class="video-play-badge">▶ 前往 YouTube 播放</span>
                     </a>`
                   : `<iframe class="video-frame" src="https://www.youtube.com/embed/${escapeHtml(demo.embedId)}?rel=0" title="${escapeHtml(demo.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
               }
